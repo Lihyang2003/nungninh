@@ -427,6 +427,13 @@ function wire() {
   UI.on("resume", () => UI.closeOverlay("pop-pause", () => { Game.paused = false; }));
   UI.on("replay", () => startLevel(lastPlayed || currentLevel));
   UI.on("booster:", k => Game.useBooster(k));
+  // keyboard on a computer: Esc pauses, 1/2/3 use the boosters (the pop-up Escape is handled by UI)
+  document.addEventListener("keydown", e => {
+    if (UI.current !== "scr-play" || UI.topOverlay() || e.repeat || e.defaultPrevented) return;
+    if (e.key === "Escape") UI.run("pause", null, e);
+    const k = { 1: "spoon", 2: "blender", 3: "swap" }[e.key];
+    if (k) UI.run("booster:" + k, null, e);
+  });
   UI.on("rescue:", () => {
     UI.closeOverlay("pop-rescue", () => {
       if (S().boosters.blender > 0) { Game.resumeAfterRescue(); Game.setAiming("blender"); return; }

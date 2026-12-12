@@ -2,15 +2,19 @@
 "use strict";
 
 const N = 8;
-const CELL = 43, BLK = 42;
-const BOARD_X = 23, BOARD_Y = 204;              // stage position of cell (0,0)
-const TRAY_SLOTS = [[75, 636], [195, 636], [315, 636]];
-const TRAY_BLK = 26, TRAY_STEP = 27;
-const GOAL_ICON = i => [14 + 14.5 + 92 * i + 18, 138 + 8.5 + 18];
-const DRAG_LIFT = 86;                            // piece floats above the finger while dragging
+const DRAG_LIFT = 86;                            // piece floats above the finger while dragging (touch)
+// Board geometry in stage px. phone = Figma frame 390×844; wide = computer layout (see UI.init / play.css).
+const LY = { cell: 43, blk: 42, off: 8, bx: 23, by: 204, trayBlk: 26, trayStep: 27, slots: [[75, 636], [195, 636], [315, 636]], k: 1 };
+function setLayout(ui) {
+  if (ui.W > 390) {
+    const { cx, rc } = ui.layout, bl = cx - 276;                     // board 552×552 centred, top 146
+    Object.assign(LY, { cell: 66, blk: 64, off: 13, bx: bl + 13, by: 159, trayBlk: 32, trayStep: 33,
+      slots: [[rc, 238], [rc, 422], [rc, 606]], k: 66 / 43 });
+  } else Object.assign(LY, { cell: 43, blk: 42, off: 8, bx: 23, by: 204, trayBlk: 26, trayStep: 27, slots: [[75, 636], [195, 636], [315, 636]], k: 1 });
+}
 
-const cellX = c => BOARD_X + CELL * c;
-const cellY = r => BOARD_Y + CELL * r;
+const cellX = c => LY.bx + LY.cell * c;
+const cellY = r => LY.by + LY.cell * r;
 const fmt = n => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
 
 const Game = {
@@ -30,11 +34,9 @@ const Game = {
       praise: document.querySelector('#scr-play [data-bind="praise"]'),
       plus: document.querySelector('#scr-play [data-bind="plus"]'),
     };
-    // board background cells (checker opacity as in Figma)
-    let html = "";
-    for (let r = 0; r < N; r++) for (let c = 0; c < N; c++)
-      html += `<i class="${(r + c) % 2 === 0 ? "is-light" : ""}" style="left:${8 + CELL * c}px;top:${8 + CELL * r}px"></i>`;
-    this.el.cells.innerHTML = html;
+    setLayout(UI);
+    this.renderCells();
+    document.addEventListener("layout", () => this.relayout());
     this.el.pieces.addEventListener("pointerdown", e => this.onPieceDown(e));
     this.el.screen.addEventListener("pointerdown", e => this.onBoardTap(e));
     window.addEventListener("pointermove", e => this.onMove(e), { passive: false });
@@ -67,7 +69,28 @@ const Game = {
   },
 
   // ---------- rendering ----------
-  blockEl(f, x, y, size = BLK) {
+  renderCells() { // board background cells (checker opacity as in Figma)
+    let html = "";
+    for (let r = 0; r < N; r++) for (let c = 0; c < N; c++)
+      html += `<i class="${(r + c) % 2 === 0 ? "is-light" : ""}" style="left:${LY.off + LY.cell * c}px;top:${LY.off + LY.cell * r}px;width:${LY.blk}px;height:${LY.blk}px"></i>`;
+    this.el.cells.innerHTML = html;
+  },
+  relayout() {
+    setLayout(UI);
+    this.renderCells();
+    if (!this.level) return;
+    if (this.drag) { this.drag.el.remove(); this.drag = null; }
+    this.drawGhost(null);
+    this.renderBoard();
+    this.renderTray(false);
+    if (!this.el.hint.hidden) { this.hideHint(); this.showHint(); }
+  },
+  goalIcon(i) { // centre of the goal icon in stage px (the HUD moves between layouts)
+    const r = document.querySelector(`#scr-play .play-goal[data-goal="${i}"] .play-goal__img`).getBoundingClientRect();
+    const [x, y] = this.toStage({ clientX: r.left + r.width / 2, clientY: r.top + r.height / 2 });
+    return [x, y];
+  },
+  blockEl(f, x, y, size = LY.blk) {
     const d = document.createElement("div");
     d.className = "blk";
     d.dataset.f = f;
@@ -110,14 +133,14 @@ const Game = {
     this.tray.forEach((p, i) => {
       if (!p) return;
       const { rows, cols } = this.pieceBox(p.shape);
-      const w = cols * TRAY_STEP - 1, h = rows * TRAY_STEP - 1;
-      const [cx, cy] = TRAY_SLOTS[i];
+      const w = cols * LY.trayStep - 1, h = rows * LY.trayStep - 1;
+      const [cx, cy] = LY.slots[i];
       const d = document.createElement("div");
       d.className = "piece" + (enter ? " is-enter" : "");
       d.style.cssText = `left:${cx - w / 2}px;top:${cy - h / 2}px;width:${w}px;height:${h}px;animation-delay:${i * 60}ms`;
       d.dataset.i = i;
       d.innerHTML = `<div class="piece__hit"></div>`;
-      p.shape.cells.forEach(([r, c]) => d.appendChild(this.blockEl(p.f, c * TRAY_STEP, r * TRAY_STEP, TRAY_BLK)));
+      p.shape.cells.forEach(([r, c]) => d.appendChild(this.blockEl(p.f, c * LY.trayStep, r * LY.trayStep, LY.trayBlk)));
       this.el.pieces.appendChild(d);
     });
     this.markDeadPieces();
@@ -194,7 +217,7 @@ const Game = {
 
   // ---------- drag & drop (FR-01) ----------
   toStage(e) {
-    const r = UI.stage.getBoundingClientRect(), s = r.width / 390;
+    const r = UI.stage.getBoundingClientRect(), s = r.width / UI.W;
     return [(e.clientX - r.left) / s, (e.clientY - r.top) / s];
   },
   onPieceDown(e) {
@@ -207,23 +230,24 @@ const Game = {
     Sound.unlock(); Sound.sfx.pick();
     this.hideHint();
     const { rows, cols } = this.pieceBox(p.shape);
-    const w = cols * CELL - 1, h = rows * CELL - 1;
+    const w = cols * LY.cell - 1, h = rows * LY.cell - 1;
     const d = document.createElement("div");
     d.className = "drag-piece";
     d.style.cssText = `width:${w}px;height:${h}px`;
-    p.shape.cells.forEach(([r, c]) => d.appendChild(this.blockEl(p.f, c * CELL, r * CELL)));
+    p.shape.cells.forEach(([r, c]) => d.appendChild(this.blockEl(p.f, c * LY.cell, r * LY.cell)));
     this.el.screen.appendChild(d);
     pd.style.visibility = "hidden";
     const [x, y] = this.toStage(e);
-    this.drag = { i, p, el: d, src: pd, w, h, pointer: e.pointerId, target: null };
+    this.drag = { i, p, el: d, src: pd, w, h, pointer: e.pointerId, target: null, mouse: e.pointerType === "mouse" };
     this.moveDrag(x, y);
   },
   moveDrag(x, y) {
     const d = this.drag;
-    const lift = Math.min(DRAG_LIFT, d.h / 2 + 40);
-    const left = x - d.w / 2, top = y - d.h - lift + d.h / 2 - 20;
+    // a finger hides the piece, so lift it above; a mouse holds it by its centre
+    const lift = d.mouse ? 0 : Math.min(DRAG_LIFT, d.h / 2 + 40) + 20;
+    const left = x - d.w / 2, top = y - d.h / 2 - lift;
     d.el.style.left = left + "px"; d.el.style.top = top + "px";
-    const c0 = Math.round((left - BOARD_X) / CELL), r0 = Math.round((top - BOARD_Y) / CELL);
+    const c0 = Math.round((left - LY.bx) / LY.cell), r0 = Math.round((top - LY.by) / LY.cell);
     const ok = this.fits(d.p.shape, r0, c0);
     const key = ok ? `${r0},${c0}` : null;
     if (key === (d.target && d.target.key)) return;
@@ -243,7 +267,7 @@ const Game = {
     shape.cells.forEach(([r, c]) => {
       const q = document.createElement("div");
       q.className = "ghost" + (lineSet.has((r0 + r) * N + c0 + c) ? " is-line" : "");
-      q.style.cssText = `left:${cellX(c0 + c)}px;top:${cellY(r0 + r)}px`;
+      q.style.cssText = `left:${cellX(c0 + c)}px;top:${cellY(r0 + r)}px;width:${LY.blk}px;height:${LY.blk}px;border-radius:${11 * LY.k}px`;
       this.el.ghost.appendChild(q);
     });
     lineSet.forEach(k => { const b = this.cellEls[Math.floor(k / N)][k % N]; if (b && this.grid[Math.floor(k / N)][k % N] !== "ice") b.classList.add("is-preview", "is-glow"); });
@@ -264,10 +288,10 @@ const Game = {
       this.place(d.i, d.target.r0, d.target.c0);
     } else {
       Sound.sfx.bad();
-      const r = d.src.getBoundingClientRect(), s = UI.stage.getBoundingClientRect(), k = s.width / 390;
+      const r = d.src.getBoundingClientRect(), s = UI.stage.getBoundingClientRect(), k = s.width / UI.W;
       d.el.classList.add("is-back");
       d.el.style.left = (r.left - s.left) / k + "px"; d.el.style.top = (r.top - s.top) / k + "px";
-      d.el.style.transform = `scale(${TRAY_BLK / BLK})`; d.el.style.transformOrigin = "0 0";
+      d.el.style.transform = `scale(${LY.trayBlk / LY.blk})`; d.el.style.transformOrigin = "0 0";
       setTimeout(() => { d.el.remove(); d.src.style.visibility = ""; }, 200);
     }
   },
@@ -327,7 +351,7 @@ const Game = {
       b.classList.remove("is-glow", "is-preview");
       b.classList.add("is-burst");
       setTimeout(() => b.remove(), 560);
-      this.droplets(cellX(c) + 21, cellY(r) + 21, FLAVORS[f].color);
+      this.droplets(cellX(c) + LY.blk / 2, cellY(r) + LY.blk / 2, FLAVORS[f].color);
       const gi = this.goals.findIndex(g => g.f === f && g.left > 0);
       if (gi >= 0 && (f !== "ice" || countIce)) {
         this.goals[gi].left--;
@@ -339,11 +363,11 @@ const Game = {
   fly(f, x, y, gi, delay) {
     const el = document.createElement("div");
     el.className = "flyer";
-    el.style.cssText = `left:${x}px;top:${y}px`;
+    el.style.cssText = `left:${x}px;top:${y}px;width:${LY.blk}px;height:${LY.blk}px`;
     el.innerHTML = `<img src="${FLAVORS[f].img}" alt="">`;
     this.el.fx.appendChild(el);
-    const [tx, ty] = GOAL_ICON(gi);
-    const dx = tx - (x + 21), dy = ty - (y + 21);
+    const [tx, ty] = this.goalIcon(gi);
+    const dx = tx - (x + LY.blk / 2), dy = ty - (y + LY.blk / 2);
     const a = el.animate([
       { transform: "translate(0,0) scale(1)", opacity: 1 },
       { transform: `translate(${dx * 0.45}px, ${dy * 0.45 - 40}px) scale(1.1)`, opacity: 1, offset: 0.45 },
@@ -359,11 +383,11 @@ const Game = {
   },
   droplets(x, y, color) {
     for (let i = 0; i < 4; i++) {
-      const s = 5 + Math.random() * 9, d = document.createElement("i");
+      const s = (5 + Math.random() * 9) * LY.k, d = document.createElement("i");
       d.className = "drop";
       d.style.cssText = `left:${x - s / 2}px;top:${y - s / 2}px;width:${s}px;height:${s}px;background:${color};box-shadow:0 0 6px ${color}`;
       this.el.fx.appendChild(d);
-      const ang = Math.random() * Math.PI * 2, dist = 30 + Math.random() * 60;
+      const ang = Math.random() * Math.PI * 2, dist = (30 + Math.random() * 60) * LY.k;
       d.animate([{ transform: "translate(0,0)", opacity: 1 }, { transform: `translate(${Math.cos(ang) * dist}px, ${Math.sin(ang) * dist + 20}px) scale(.4)`, opacity: 0 }],
         { duration: 550 + Math.random() * 300, easing: "cubic-bezier(.2,.6,.4,1)" }).onfinish = () => d.remove();
     }
@@ -371,7 +395,9 @@ const Game = {
   ray(isCol, i) {
     const d = document.createElement("div");
     d.className = "ray" + (isCol ? " is-col" : "");
-    d.style.cssText = isCol ? `left:${cellX(i) - 3}px;top:202px;height:356px` : `left:17px;top:${cellY(i) - 3}px;width:356px`;
+    const t = 3 * LY.k, len = N * LY.cell + 4 * t, th = LY.blk + 2 * t;
+    d.style.cssText = isCol ? `left:${cellX(i) - t}px;top:${LY.by - 2 * t}px;width:${th}px;height:${len}px;border-radius:${th / 2}px`
+      : `left:${LY.bx - 2 * t}px;top:${cellY(i) - t}px;width:${len}px;height:${th}px;border-radius:${th / 2}px`;
     this.el.fx.appendChild(d);
     setTimeout(() => d.remove(), 520);
   },
@@ -440,7 +466,7 @@ const Game = {
   onBoardTap(e) {
     if (!this.aiming || this.paused) return;
     const [x, y] = this.toStage(e);
-    const c = Math.floor((x - BOARD_X + 0.5) / CELL), r = Math.floor((y - BOARD_Y + 0.5) / CELL);
+    const c = Math.floor((x - LY.bx + 0.5) / LY.cell), r = Math.floor((y - LY.by + 0.5) / LY.cell);
     if (r < 0 || r >= N || c < 0 || c >= N) { if (!e.target.closest(".play-booster")) this.setAiming(null); return; }
     e.preventDefault();
     if (this.aiming === "spoon") this.scoop(r, c); else this.blend(r, c);
@@ -453,7 +479,7 @@ const Game = {
     Store.s.boosters.spoon--; this.renderBoosters(); Store.save();
     const sp = document.createElement("img");
     sp.className = "spoon-fx"; sp.src = BOOSTERS.spoon.img; sp.alt = "";
-    sp.style.cssText = `left:${cellX(c) + 6}px;top:${cellY(r) - 26}px`;
+    sp.style.cssText = `left:${cellX(c) + 6 * LY.k}px;top:${cellY(r) - 26 * LY.k}px;scale:${LY.k}`;
     this.el.fx.appendChild(sp); setTimeout(() => sp.remove(), 650);
     Sound.sfx.swoosh();
     await wait(250);
@@ -476,7 +502,7 @@ const Game = {
     const R = Math.min(N - 2, Math.max(1, r)), C = Math.min(N - (wide ? 3 : 2), Math.max(1, c));
     const fx = document.createElement("div");
     fx.className = "blender-fx";
-    fx.style.cssText = `left:${cellX(C) + 21 - 127.5}px;top:${cellY(R) + 21 - 127.5}px;width:255px;height:255px`;
+    fx.style.cssText = `left:${cellX(C) + LY.blk / 2 - 127.5}px;top:${cellY(R) + LY.blk / 2 - 127.5}px;width:255px;height:255px;scale:${LY.k}`;
     fx.innerHTML = `<img class="blender-fx__glow" src="assets/play/blender_glow.svg" alt=""><img class="blender-fx__art" src="assets/play/b_xay.png" alt="">`;
     this.el.fx.appendChild(fx); setTimeout(() => fx.remove(), 1150);
     Sound.sfx.blender(); vibrate(60);
@@ -499,9 +525,9 @@ const Game = {
     if (i < 0) return;
     let best = null;
     for (let r = N - 1; r >= 0 && !best; r--) for (let c = 0; c < N && !best; c++) if (this.fits(this.tray[i].shape, r, c)) best = [r, c];
-    const [sx, sy] = TRAY_SLOTS[i];
+    const [sx, sy] = LY.slots[i];
     const { rows, cols } = this.pieceBox(this.tray[i].shape);
-    const tx = cellX(best[1]) + (cols * CELL) / 2, ty = cellY(best[0]) + (rows * CELL) / 2;
+    const tx = cellX(best[1]) + (cols * LY.cell) / 2, ty = cellY(best[0]) + (rows * LY.cell) / 2;
     const h = this.el.hint;
     h.style.left = (sx - 39) + "px"; h.style.top = (sy - 192) + "px";
     h.style.setProperty("--hx", (tx - sx) + "px"); h.style.setProperty("--hy", (ty - sy) + "px");

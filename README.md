@@ -17,6 +17,16 @@ Game xếp khối thạch trái cây trên khay 8×8, dựng từ bản thiết 
 Booster: **Muỗng** xúc 1 ô, **Máy xay** phá vùng 3×3, **Đổi khay** đổi 3 khối mới.
 Nâng cấp ở màn Nâng cấp để mạnh hơn.
 
+## Chơi trên máy tính
+
+Màn hình ngang (máy tính, tablet xoay ngang) tự chuyển sang bố cục rộng: bàn chơi lớn ở giữa,
+điểm, mục tiêu, Núng Nính và booster bên trái, khay khối bên phải. Các màn menu giữ khung dọc ở giữa.
+
+- Kéo khối bằng chuột: khối nằm ngay dưới con trỏ (trên điện thoại khối nổi lên trên ngón tay).
+- Phím **1 · 2 · 3**: Muỗng, Máy xay, Đổi khay.
+- Phím **Esc**: tạm dừng, hoặc đóng pop-up đang mở.
+- Thêm `?layout=phone` hoặc `?layout=wide` vào địa chỉ để ép một bố cục.
+
 ## Có gì trong game
 
 - 15 màn trên bản đồ Hồ Gươm đêm (màn 12 và 13 dựng đúng theo Figma).

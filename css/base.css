@@ -212,3 +212,16 @@ body.is-frame #viewport { justify-content: flex-start; align-items: flex-start; 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+/* ---------- wide layout (computer / landscape): stage is 844 tall and --W wide ----------
+   Screens and pop-ups stay a 390px column in the middle; pop-up scrims cover the whole width.
+   The play screen spreads out (see play.css). */
+body.is-wide #stage { background: transparent; box-shadow: none; }
+body.is-wide .screen, body.is-wide .overlay, body.is-wide .toast-layer { left: calc(var(--cx) - 195px); right: auto; width: 390px; }
+body.is-wide .screen { box-shadow: 0 0 0 1px #ffffff1f, 0 24px 80px #0009; }
+body.is-wide .overlay { overflow: visible; }
+body.is-wide .overlay__scrim { left: calc(195px - var(--cx)); right: auto; width: var(--W); }
+@media (hover: hover) {
+  [data-action], .piece { cursor: pointer; }
+  .btn:not(:disabled):hover .btn__body, .rbtn:hover { filter: brightness(1.08); }
+}

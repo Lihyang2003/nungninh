@@ -149,3 +149,39 @@
 @keyframes hint-drag { 0%,15% { transform: translate(0,0); opacity: 0; } 25% { opacity: 1; } 70% { transform: translate(var(--hx, 120px), var(--hy, -190px)); opacity: 1; } 85%,100% { transform: translate(var(--hx, 120px), var(--hy, -190px)); opacity: 0; } }
 #scr-play .play-aim { left: 45px; top: 618px; width: 300px; text-align: center; padding: 8px 0; border-radius: 20px; background: var(--surface-scrim); border: 1.5px solid var(--border-glass); z-index: 25; pointer-events: none; animation: bob 1.6s ease-in-out infinite; }
 #scr-play.is-aiming .play-board { filter: drop-shadow(0 0 14px #ffc93c88); }
+
+/* ---------- wide layout (computer): HUD left, board 552px centred, tray right ----------
+   --cx = stage centre, --lc / --rc = centres of the left / right columns (set by UI.init).
+   HUD pieces keep their Figma positions and are moved as groups with `translate`. */
+body.is-wide #scr-play { left: 0; width: var(--W); box-shadow: none; }
+#scr-play .play-bg-wide { display: none; }
+body.is-wide #scr-play .play-bg { display: none; }
+body.is-wide #scr-play .play-bg-wide { display: block; left: -20px; top: -20px; width: calc(var(--W) + 40px); height: 884px; object-fit: cover; filter: blur(7px) brightness(.5) saturate(1.15); }
+body.is-wide #scr-play .play-layer { width: var(--W); }
+
+body.is-wide #scr-play .play-side { display: block; }
+#scr-play .play-side { display: none; position: absolute; top: 146px; height: 552px; width: min(340px, calc(2 * var(--lc) - 28px)); border-radius: 32px;
+  background: linear-gradient(180deg, #2d1b69cc, #150b36b3); border: 1.5px solid var(--border-glass); box-shadow: 0 12px 30px #150b3680; }
+#scr-play .play-side--left { left: calc(var(--lc) - min(170px, var(--lc) - 14px)); }
+
+body.is-wide #scr-play > .rbtn[data-action="pause"] { translate: 18px -18px; }
+body.is-wide #scr-play [data-bind="play-level"],
+body.is-wide #scr-play .play-score,
+body.is-wide #scr-play .play-starbar,
+body.is-wide #scr-play .play-star { translate: calc(var(--lc) - 195px) 126px; }
+body.is-wide #scr-play .play-goals { translate: calc(var(--lc) - 109px) 132px; }
+body.is-wide #scr-play .play-nung { transform: translate(calc(var(--lc) - 505px), 222px) scale(1.55); transform-origin: 0 0; }
+body.is-wide #scr-play .play-booster { translate: calc(var(--lc) - 195px) -110px; }
+
+body.is-wide #scr-play .play-board { left: calc(var(--cx) - 276px); top: 146px; width: 552px; height: 552px; }
+body.is-wide #scr-play .play-board__wood { border-radius: 42px; }
+body.is-wide #scr-play .play-board__inner { left: 8px; top: 8px; width: 536px; height: 536px; border-radius: 36px; }
+body.is-wide #scr-play .play-board__cells > i { border-radius: 15px; }
+body.is-wide #scr-play .play-tray { left: calc(var(--rc) - 120px); top: 146px; width: 240px; height: 552px; border-radius: 32px; }
+body.is-wide #scr-play .piece .blk { width: 32px; height: 32px; }
+
+body.is-wide #scr-play .play-praise { translate: calc(var(--cx) - 195px) 60px; font-size: 60px; line-height: 68px; width: 520px; }
+body.is-wide #scr-play .play-plus { translate: calc(var(--cx) - 195px) 76px; font-size: 40px; line-height: 48px; }
+body.is-wide #scr-play .play-aim { translate: calc(var(--cx) - 195px) 96px; }
+body.is-wide #scr-play .play-keys { display: block; }
+#scr-play .play-keys { display: none; position: absolute; left: calc(var(--rc) - 120px); top: 712px; width: 320px; margin-left: -40px; text-align: center; color: var(--text-secondary); opacity: .8; }

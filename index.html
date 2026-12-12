@@ -190,7 +190,9 @@
 <!-- ===== play ===== -->
 <section class="screen" id="scr-play" hidden>
   <img class="abs play-bg" src="assets/play/bg_play.png" alt="">
+  <img class="abs play-bg-wide" src="assets/art/bg_wide.jpg" alt="" loading="lazy">
 
+  <div class="play-side play-side--left"></div>
   <button class="rbtn" style="left:14px;top:50px" data-action="pause" aria-label="Tạm dừng"><img src="assets/play/btn_pause.svg" alt=""></button>
   <p class="abs t-s c-secondary center-x" style="left:195px;top:44px;width:200px" data-bind="play-level">Màn 12</p>
   <p class="abs t-num-l c-primary shadow-text center-x play-score" style="left:195px;top:60px;width:200px" data-bind="score">0</p>
@@ -257,6 +259,7 @@
   </button>
 
   <div class="abs play-hint" id="play-hint" hidden><img src="assets/play/hand.svg" alt=""></div>
+  <p class="play-keys t-label">Phím 1 · 2 · 3: dùng booster · Esc: tạm dừng</p>
   <div class="abs play-aim" id="play-aim" hidden><p class="t-s c-primary">Chạm vào một ô trên khay</p></div>
 </section>
 

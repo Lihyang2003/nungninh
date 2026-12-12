@@ -2,17 +2,34 @@
 "use strict";
 
 const UI = {
-  stage: null, current: null, overlays: [], actions: {}, prefixActions: {},
+  stage: null, W: 0, wide: false, layout: {}, current: null, overlays: [], actions: {}, prefixActions: {},
 
   init() {
     this.stage = document.getElementById("stage");
-    const frame = new URLSearchParams(location.search).has("frame"); // screenshot mode: stage pinned top-left at 1:1
+    const params = new URLSearchParams(location.search);
+    const frame = params.has("frame"); // screenshot mode: stage pinned top-left at 1:1
+    const force = params.get("layout"); // "wide" | "phone" to pin a layout
     if (frame) document.body.classList.add("is-frame");
+    // Phone: 390×844 portrait. Wide (computer / landscape tablet): 844 tall, width follows the window
+    // between 1200 and 1700; the play screen spreads out, other screens stay a centred 390 column.
     const fit = () => {
       const vw = window.innerWidth, vh = window.innerHeight;
-      const s = frame ? 1 : Math.min(vw / 390, vh / 844);
+      const wide = force ? force === "wide" : vw / vh >= 1.15 && vw >= 760;
+      const W = wide ? Math.round(Math.min(1700, Math.max(1200, 844 * vw / vh))) : 390;
+      if (W !== this.W) {
+        this.W = W; this.wide = wide;
+        document.body.classList.toggle("is-wide", wide);
+        const cx = W / 2, lc = Math.round((cx - 276) / 2);
+        Object.assign(this.layout, { W, cx, lc, rc: W - lc });
+        const st = this.stage.style;
+        st.width = W + "px";
+        st.setProperty("--W", W + "px"); st.setProperty("--cx", cx + "px");
+        st.setProperty("--lc", lc + "px"); st.setProperty("--rc", (W - lc) + "px");
+        document.dispatchEvent(new CustomEvent("layout", { detail: this.layout }));
+      }
+      const s = frame ? 1 : Math.min(vw / W, vh / 844);
       this.stage.style.transform = `scale(${s})`;
-      this.stage.style.margin = `${(844 * s - 844) / 2}px ${(390 * s - 390) / 2}px`;
+      this.stage.style.margin = `${(844 * s - 844) / 2}px ${(W * s - W) / 2}px`;
     };
     fit();
     window.addEventListener("resize", fit);
@@ -30,7 +47,7 @@ const UI = {
     document.addEventListener("keydown", e => {
       if (e.key !== "Escape") return;
       const top = this.overlays[this.overlays.length - 1];
-      if (top) this.closeOverlay(top);
+      if (top) { e.preventDefault(); this.closeOverlay(top); if (top === "pop-pause") Game.paused = false; }
     });
   },
 
