@@ -1,0 +1,163 @@
+<!-- ===================== M01 Splash (9:2 / 9:37 / 9:72) ===================== -->
+<section class="screen" id="scr-splash" hidden>
+  <img class="abs splash-art" src="assets/img/5e6b82c31af92382.png" alt="">
+  <div class="abs splash-sky"></div>
+  <img class="abs splash-logo" src="assets/img/f9aeb14e17cacf97.png" alt="Núng Nính">
+  <div class="abs splash-bar">
+    <div class="splash-bar__track">
+      <div class="splash-bar__fill" data-bind="load-fill" style="width:0%"><i></i></div>
+    </div>
+  </div>
+  <p class="abs splash-text center-x t-body-s c-primary" data-bind="load-text">Đang đổ thạch vào khuôn…</p>
+</section>
+
+<!-- ===================== M02 Home (9:107) ===================== -->
+<section class="screen" id="scr-home" hidden>
+  <img class="abs home-bg" src="assets/img/e82f7f3d46b86e10.png" alt="">
+  <div class="abs home-shade"></div>
+
+  <div class="res res--tim" style="left:10px;top:50px">
+    <i class="res__bg"></i>
+    <img class="res__icon" src="assets/img/c65f9629c88bc825.png" alt="">
+    <span class="res__num" data-bind="hearts">5</span>
+  </div>
+  <button class="res res--xu" style="left:94px;top:50px" data-action="nav:shop" aria-label="Mua xu">
+    <i class="res__bg"></i>
+    <img class="res__icon" src="assets/ui/i_xu.png" alt="">
+    <span class="res__num" data-bind="coins">1250</span>
+    <img class="res__plusbg" src="assets/img/73d19d67b5227555.svg" alt="">
+    <img class="res__plus" src="assets/img/556494c20c397023.svg" alt="">
+  </button>
+  <button class="res res--duong" style="left:204px;top:50px" data-action="nav:shop" aria-label="Mua đường phèn">
+    <i class="res__bg"></i>
+    <img class="res__icon" src="assets/ui/i_duong.png" alt="">
+    <span class="res__num" data-bind="sugar">24</span>
+    <img class="res__plusbg" src="assets/img/73d19d67b5227555.svg" alt="">
+    <img class="res__plus" src="assets/img/556494c20c397023.svg" alt="">
+  </button>
+  <button class="rbtn" style="left:332px;top:48px" data-action="nav:settings" aria-label="Cài đặt"><img src="assets/img/417e3e77782c8f15.svg" alt=""></button>
+
+  <img class="abs home-sparkle" src="assets/img/22efd60f99876b94.svg" alt="">
+  <img class="abs home-logo" src="assets/img/f9aeb14e17cacf97.png" alt="Núng Nính">
+  <img class="abs home-glow" src="assets/img/e0cfea48d8bcd6f3.svg" alt="">
+  <div class="abs home-nung">
+    <img class="abs home-nung__shadow" src="assets/img/02b4823452830116.svg" alt="">
+    <div class="abs home-nung__art breathe"><img src="assets/img/35f52091780149c8.png" alt="Núng"></div>
+  </div>
+
+  <img class="abs home-play-halo" src="assets/img/6da675694db26f30.svg" alt="">
+  <button class="btn home-play" style="left:65px;top:614px;width:260px" data-action="nav:map">
+    <span class="btn__lip"></span>
+    <span class="btn__body"><img src="assets/ui/icon_play_btn.svg" alt=""><span>Chơi · Màn <span data-bind="next-level">12</span></span></span>
+  </button>
+
+  <button class="home-menu" style="left:10px" data-action="nav:shop">
+    <img class="home-menu__art" style="left:10.73px;top:3px;width:66.533px;height:74px" src="assets/img/61ca9a21cbe019ed.png" alt="">
+    <span class="home-menu__label">Cửa hàng</span>
+  </button>
+  <button class="home-menu" style="left:104px" data-action="nav:collection">
+    <img class="home-menu__art" style="left:7px;top:13.71px;width:74px;height:52.579px" src="assets/img/99d5ca95788b249b.png" alt="">
+    <span class="home-menu__label">Bộ sưu tập</span>
+  </button>
+  <button class="home-menu" style="left:198px" data-action="nav:upgrade">
+    <img class="home-menu__art" style="left:18.28px;top:3px;width:51.445px;height:74px" src="assets/play/b_xay.png" alt="">
+    <span class="home-menu__label">Nâng cấp</span>
+  </button>
+  <button class="home-menu" style="left:292px" data-action="open:daily">
+    <img class="home-menu__art" style="left:11.38px;top:3px;width:65.246px;height:74px" src="assets/img/b6b641da35bbcc10.png" alt="">
+    <span class="home-menu__label">Điểm danh</span>
+    <span class="home-badge"><img src="assets/img/eccbac072d856c2a.svg" alt=""><b data-bind="daily-badge">1</b></span>
+  </button>
+</section>
+
+<!-- ===================== M03 Chọn màn (9:206; states 14:5091, 14:5720) ===================== -->
+<section class="screen" id="scr-map" hidden>
+  <div class="map-scroll" data-scroll="map">
+    <div class="map-world">
+      <img class="abs map-art" style="top:0" src="assets/img/a537a0cf843ec17a.png" alt="">
+      <img class="abs map-art" style="top:748px" src="assets/img/4b975b438702e21b.png" alt="">
+      <div class="abs map-mist"></div>
+      <div class="abs map-dim"></div>
+      <img class="abs map-path" src="assets/img/e60eed7cbc6dce5c.svg" alt="">
+
+      <!-- level nodes 84×96. state: .is-done (+data-stars 0..3) | .is-current | .is-locked -->
+      <button class="lv is-done" data-action="level" data-level="1" data-stars="3" style="left:153px;top:1400px"><img class="lv__halo" src="assets/img/56cb476bf5cf6593.svg" alt=""><img class="lv__lip lv__lip--done" src="assets/img/62faeb828840b6b6.svg" alt=""><img class="lv__lip lv__lip--locked" src="assets/img/8f71fb9f84639359.svg" alt=""><img class="lv__lip lv__lip--current" src="assets/img/516301d148c6603d.svg" alt=""><img class="lv__body lv__body--done" src="assets/img/dd8d3635df63f555.svg" alt=""><img class="lv__body lv__body--locked" src="assets/img/5217ae5d60f9880a.svg" alt=""><img class="lv__body lv__body--current" src="assets/img/d344a9c8d475b6b0.svg" alt=""><i class="lv__shine"></i><span class="lv__num">1</span><img class="lv__lock" src="assets/img/894a94b211a96a8d.svg" alt=""><span class="lv__star lv__star--1"><img class="on" src="assets/img/bfb27249d372033a.png" alt=""><img class="off" src="assets/play/star_empty.png" alt=""></span><span class="lv__star lv__star--2"><img class="on" src="assets/img/bfb27249d372033a.png" alt=""><img class="off" src="assets/play/star_empty.png" alt=""></span><span class="lv__star lv__star--3"><img class="on" src="assets/img/bfb27249d372033a.png" alt=""><img class="off" src="assets/play/star_empty.png" alt=""></span></button>
+      <button class="lv is-done" data-action="level" data-level="2" data-stars="3" style="left:220px;top:1312px"><img class="lv__halo" src="assets/img/56cb476bf5cf6593.svg" alt=""><img class="lv__lip lv__lip--done" src="assets/img/62faeb828840b6b6.svg" alt=""><img class="lv__lip lv__lip--locked" src="assets/img/8f71fb9f84639359.svg" alt=""><img class="lv__lip lv__lip--current" src="assets/img/516301d148c6603d.svg" alt=""><img class="lv__body lv__body--done" src="assets/img/dd8d3635df63f555.svg" alt=""><img class="lv__body lv__body--locked" src="assets/img/5217ae5d60f9880a.svg" alt=""><img class="lv__body lv__body--current" src="assets/img/d344a9c8d475b6b0.svg" alt=""><i class="lv__shine"></i><span class="lv__num">2</span><img class="lv__lock" src="assets/img/894a94b211a96a8d.svg" alt=""><span class="lv__star lv__star--1"><img class="on" src="assets/img/bfb27249d372033a.png" alt=""><img class="off" src="assets/play/star_empty.png" alt=""></span><span class="lv__star lv__star--2"><img class="on" src="assets/img/bfb27249d372033a.png" alt=""><img class="off" src="assets/play/star_empty.png" alt=""></span><span class="lv__star lv__star--3"><img class="on" src="assets/img/bfb27249d372033a.png" alt=""><img class="off" src="assets/play/star_empty.png" alt=""></span></button>
+      <button class="lv is-done" data-action="level" data-level="3" data-stars="2" style="left:190px;top:1224px"><img class="lv__halo" src="assets/img/56cb476bf5cf6593.svg" alt=""><img class="lv__lip lv__lip--done" src="assets/img/62faeb828840b6b6.svg" alt=""><img class="lv__lip lv__lip--locked" src="assets/img/8f71fb9f84639359.svg" alt=""><img class="lv__lip lv__lip--current" src="assets/img/516301d148c6603d.svg" alt=""><img class="lv__body lv__body--done" src="assets/img/dd8d3635df63f555.svg" alt=""><img class="lv__body lv__body--locked" src="assets/img/5217ae5d60f9880a.svg" alt=""><img class="lv__body lv__body--current" src="assets/img/d344a9c8d475b6b0.svg" alt=""><i class="lv__shine"></i><span class="lv__num">3</span><img class="lv__lock" src="assets/img/894a94b211a96a8d.svg" alt=""><span class="lv__star lv__star--1"><img class="on" src="assets/img/bfb27249d372033a.png" alt=""><img class="off" src="assets/play/star_empty.png" alt=""></span><span class="lv__star lv__star--2"><img class="on" src="assets/img/bfb27249d372033a.png" alt=""><img class="off" src="assets/play/star_empty.png" alt=""></span><span class="lv__star lv__star--3"><img class="on" src="assets/img/bfb27249d372033a.png" alt=""><img class="off" src="assets/play/star_empty.png" alt=""></span></button>
+      <button class="lv is-done" data-action="level" data-level="4" data-stars="3" style="left:116px;top:1136px"><img class="lv__halo" src="assets/img/56cb476bf5cf6593.svg" alt=""><img class="lv__lip lv__lip--done" src="assets/img/62faeb828840b6b6.svg" alt=""><img class="lv__lip lv__lip--locked" src="assets/img/8f71fb9f84639359.svg" alt=""><img class="lv__lip lv__lip--current" src="assets/img/516301d148c6603d.svg" alt=""><img class="lv__body lv__body--done" src="assets/img/dd8d3635df63f555.svg" alt=""><img class="lv__body lv__body--locked" src="assets/img/5217ae5d60f9880a.svg" alt=""><img class="lv__body lv__body--current" src="assets/img/d344a9c8d475b6b0.svg" alt=""><i class="lv__shine"></i><span class="lv__num">4</span><img class="lv__lock" src="assets/img/894a94b211a96a8d.svg" alt=""><span class="lv__star lv__star--1"><img class="on" src="assets/img/bfb27249d372033a.png" alt=""><img class="off" src="assets/play/star_empty.png" alt=""></span><span class="lv__star lv__star--2"><img class="on" src="assets/img/bfb27249d372033a.png" alt=""><img class="off" src="assets/play/star_empty.png" alt=""></span><span class="lv__star lv__star--3"><img class="on" src="assets/img/bfb27249d372033a.png" alt=""><img class="off" src="assets/play/star_empty.png" alt=""></span></button>
+      <button class="lv is-done" data-action="level" data-level="5" data-stars="3" style="left:76px;top:1048px"><img class="lv__halo" src="assets/img/56cb476bf5cf6593.svg" alt=""><img class="lv__lip lv__lip--done" src="assets/img/62faeb828840b6b6.svg" alt=""><img class="lv__lip lv__lip--locked" src="assets/img/8f71fb9f84639359.svg" alt=""><img class="lv__lip lv__lip--current" src="assets/img/516301d148c6603d.svg" alt=""><img class="lv__body lv__body--done" src="assets/img/dd8d3635df63f555.svg" alt=""><img class="lv__body lv__body--locked" src="assets/img/5217ae5d60f9880a.svg" alt=""><img class="lv__body lv__body--current" src="assets/img/d344a9c8d475b6b0.svg" alt=""><i class="lv__shine"></i><span class="lv__num">5</span><img class="lv__lock" src="assets/img/894a94b211a96a8d.svg" alt=""><span class="lv__star lv__star--1"><img class="on" src="assets/img/bfb27249d372033a.png" alt=""><img class="off" src="assets/play/star_empty.png" alt=""></span><span class="lv__star lv__star--2"><img class="on" src="assets/img/bfb27249d372033a.png" alt=""><img class="off" src="assets/play/star_empty.png" alt=""></span><span class="lv__star lv__star--3"><img class="on" src="assets/img/bfb27249d372033a.png" alt=""><img class="off" src="assets/play/star_empty.png" alt=""></span></button>
+      <button class="lv is-done" data-action="level" data-level="6" data-stars="1" style="left:134px;top:960px"><img class="lv__halo" src="assets/img/56cb476bf5cf6593.svg" alt=""><img class="lv__lip lv__lip--done" src="assets/img/62faeb828840b6b6.svg" alt=""><img class="lv__lip lv__lip--locked" src="assets/img/8f71fb9f84639359.svg" alt=""><img class="lv__lip lv__lip--current" src="assets/img/516301d148c6603d.svg" alt=""><img class="lv__body lv__body--done" src="assets/img/dd8d3635df63f555.svg" alt=""><img class="lv__body lv__body--locked" src="assets/img/5217ae5d60f9880a.svg" alt=""><img class="lv__body lv__body--current" src="assets/img/d344a9c8d475b6b0.svg" alt=""><i class="lv__shine"></i><span class="lv__num">6</span><img class="lv__lock" src="assets/img/894a94b211a96a8d.svg" alt=""><span class="lv__star lv__star--1"><img class="on" src="assets/img/bfb27249d372033a.png" alt=""><img class="off" src="assets/play/star_empty.png" alt=""></span><span class="lv__star lv__star--2"><img class="on" src="assets/img/bfb27249d372033a.png" alt=""><img class="off" src="assets/play/star_empty.png" alt=""></span><span class="lv__star lv__star--3"><img class="on" src="assets/img/bfb27249d372033a.png" alt=""><img class="off" src="assets/play/star_empty.png" alt=""></span></button>
+      <button class="lv is-done" data-action="level" data-level="7" data-stars="3" style="left:214px;top:874px"><img class="lv__halo" src="assets/img/56cb476bf5cf6593.svg" alt=""><img class="lv__lip lv__lip--done" src="assets/img/62faeb828840b6b6.svg" alt=""><img class="lv__lip lv__lip--locked" src="assets/img/8f71fb9f84639359.svg" alt=""><img class="lv__lip lv__lip--current" src="assets/img/516301d148c6603d.svg" alt=""><img class="lv__body lv__body--done" src="assets/img/dd8d3635df63f555.svg" alt=""><img class="lv__body lv__body--locked" src="assets/img/5217ae5d60f9880a.svg" alt=""><img class="lv__body lv__body--current" src="assets/img/d344a9c8d475b6b0.svg" alt=""><i class="lv__shine"></i><span class="lv__num">7</span><img class="lv__lock" src="assets/img/894a94b211a96a8d.svg" alt=""><span class="lv__star lv__star--1"><img class="on" src="assets/img/bfb27249d372033a.png" alt=""><img class="off" src="assets/play/star_empty.png" alt=""></span><span class="lv__star lv__star--2"><img class="on" src="assets/img/bfb27249d372033a.png" alt=""><img class="off" src="assets/play/star_empty.png" alt=""></span><span class="lv__star lv__star--3"><img class="on" src="assets/img/bfb27249d372033a.png" alt=""><img class="off" src="assets/play/star_empty.png" alt=""></span></button>
+      <button class="lv is-done" data-action="level" data-level="8" data-stars="2" style="left:226px;top:798px"><img class="lv__halo" src="assets/img/56cb476bf5cf6593.svg" alt=""><img class="lv__lip lv__lip--done" src="assets/img/62faeb828840b6b6.svg" alt=""><img class="lv__lip lv__lip--locked" src="assets/img/8f71fb9f84639359.svg" alt=""><img class="lv__lip lv__lip--current" src="assets/img/516301d148c6603d.svg" alt=""><img class="lv__body lv__body--done" src="assets/img/dd8d3635df63f555.svg" alt=""><img class="lv__body lv__body--locked" src="assets/img/5217ae5d60f9880a.svg" alt=""><img class="lv__body lv__body--current" src="assets/img/d344a9c8d475b6b0.svg" alt=""><i class="lv__shine"></i><span class="lv__num">8</span><img class="lv__lock" src="assets/img/894a94b211a96a8d.svg" alt=""><span class="lv__star lv__star--1"><img class="on" src="assets/img/bfb27249d372033a.png" alt=""><img class="off" src="assets/play/star_empty.png" alt=""></span><span class="lv__star lv__star--2"><img class="on" src="assets/img/bfb27249d372033a.png" alt=""><img class="off" src="assets/play/star_empty.png" alt=""></span><span class="lv__star lv__star--3"><img class="on" src="assets/img/bfb27249d372033a.png" alt=""><img class="off" src="assets/play/star_empty.png" alt=""></span></button>
+      <button class="lv is-done" data-action="level" data-level="9" data-stars="3" style="left:138px;top:712px"><img class="lv__halo" src="assets/img/56cb476bf5cf6593.svg" alt=""><img class="lv__lip lv__lip--done" src="assets/img/62faeb828840b6b6.svg" alt=""><img class="lv__lip lv__lip--locked" src="assets/img/8f71fb9f84639359.svg" alt=""><img class="lv__lip lv__lip--current" src="assets/img/516301d148c6603d.svg" alt=""><img class="lv__body lv__body--done" src="assets/img/dd8d3635df63f555.svg" alt=""><img class="lv__body lv__body--locked" src="assets/img/5217ae5d60f9880a.svg" alt=""><img class="lv__body lv__body--current" src="assets/img/d344a9c8d475b6b0.svg" alt=""><i class="lv__shine"></i><span class="lv__num">9</span><img class="lv__lock" src="assets/img/894a94b211a96a8d.svg" alt=""><span class="lv__star lv__star--1"><img class="on" src="assets/img/bfb27249d372033a.png" alt=""><img class="off" src="assets/play/star_empty.png" alt=""></span><span class="lv__star lv__star--2"><img class="on" src="assets/img/bfb27249d372033a.png" alt=""><img class="off" src="assets/play/star_empty.png" alt=""></span><span class="lv__star lv__star--3"><img class="on" src="assets/img/bfb27249d372033a.png" alt=""><img class="off" src="assets/play/star_empty.png" alt=""></span></button>
+      <button class="lv is-done" data-action="level" data-level="10" data-stars="3" style="left:70px;top:624px"><img class="lv__halo" src="assets/img/56cb476bf5cf6593.svg" alt=""><img class="lv__lip lv__lip--done" src="assets/img/62faeb828840b6b6.svg" alt=""><img class="lv__lip lv__lip--locked" src="assets/img/8f71fb9f84639359.svg" alt=""><img class="lv__lip lv__lip--current" src="assets/img/516301d148c6603d.svg" alt=""><img class="lv__body lv__body--done" src="assets/img/dd8d3635df63f555.svg" alt=""><img class="lv__body lv__body--locked" src="assets/img/5217ae5d60f9880a.svg" alt=""><img class="lv__body lv__body--current" src="assets/img/d344a9c8d475b6b0.svg" alt=""><i class="lv__shine"></i><span class="lv__num">10</span><img class="lv__lock" src="assets/img/894a94b211a96a8d.svg" alt=""><span class="lv__star lv__star--1"><img class="on" src="assets/img/bfb27249d372033a.png" alt=""><img class="off" src="assets/play/star_empty.png" alt=""></span><span class="lv__star lv__star--2"><img class="on" src="assets/img/bfb27249d372033a.png" alt=""><img class="off" src="assets/play/star_empty.png" alt=""></span><span class="lv__star lv__star--3"><img class="on" src="assets/img/bfb27249d372033a.png" alt=""><img class="off" src="assets/play/star_empty.png" alt=""></span></button>
+      <button class="lv is-done" data-action="level" data-level="11" data-stars="2" style="left:124px;top:536px"><img class="lv__halo" src="assets/img/56cb476bf5cf6593.svg" alt=""><img class="lv__lip lv__lip--done" src="assets/img/62faeb828840b6b6.svg" alt=""><img class="lv__lip lv__lip--locked" src="assets/img/8f71fb9f84639359.svg" alt=""><img class="lv__lip lv__lip--current" src="assets/img/516301d148c6603d.svg" alt=""><img class="lv__body lv__body--done" src="assets/img/dd8d3635df63f555.svg" alt=""><img class="lv__body lv__body--locked" src="assets/img/5217ae5d60f9880a.svg" alt=""><img class="lv__body lv__body--current" src="assets/img/d344a9c8d475b6b0.svg" alt=""><i class="lv__shine"></i><span class="lv__num">11</span><img class="lv__lock" src="assets/img/894a94b211a96a8d.svg" alt=""><span class="lv__star lv__star--1"><img class="on" src="assets/img/bfb27249d372033a.png" alt=""><img class="off" src="assets/play/star_empty.png" alt=""></span><span class="lv__star lv__star--2"><img class="on" src="assets/img/bfb27249d372033a.png" alt=""><img class="off" src="assets/play/star_empty.png" alt=""></span><span class="lv__star lv__star--3"><img class="on" src="assets/img/bfb27249d372033a.png" alt=""><img class="off" src="assets/play/star_empty.png" alt=""></span></button>
+      <button class="lv is-current" data-action="level" data-level="12" data-stars="0" style="left:194px;top:434px"><img class="lv__halo" src="assets/img/56cb476bf5cf6593.svg" alt=""><img class="lv__lip lv__lip--done" src="assets/img/62faeb828840b6b6.svg" alt=""><img class="lv__lip lv__lip--locked" src="assets/img/8f71fb9f84639359.svg" alt=""><img class="lv__lip lv__lip--current" src="assets/img/516301d148c6603d.svg" alt=""><img class="lv__body lv__body--done" src="assets/img/dd8d3635df63f555.svg" alt=""><img class="lv__body lv__body--locked" src="assets/img/5217ae5d60f9880a.svg" alt=""><img class="lv__body lv__body--current" src="assets/img/d344a9c8d475b6b0.svg" alt=""><i class="lv__shine"></i><span class="lv__num">12</span><img class="lv__lock" src="assets/img/894a94b211a96a8d.svg" alt=""><span class="lv__star lv__star--1"><img class="on" src="assets/img/bfb27249d372033a.png" alt=""><img class="off" src="assets/play/star_empty.png" alt=""></span><span class="lv__star lv__star--2"><img class="on" src="assets/img/bfb27249d372033a.png" alt=""><img class="off" src="assets/play/star_empty.png" alt=""></span><span class="lv__star lv__star--3"><img class="on" src="assets/img/bfb27249d372033a.png" alt=""><img class="off" src="assets/play/star_empty.png" alt=""></span></button>
+      <button class="lv is-locked" data-action="level" data-level="13" data-stars="0" style="left:124px;top:328px"><img class="lv__halo" src="assets/img/56cb476bf5cf6593.svg" alt=""><img class="lv__lip lv__lip--done" src="assets/img/62faeb828840b6b6.svg" alt=""><img class="lv__lip lv__lip--locked" src="assets/img/8f71fb9f84639359.svg" alt=""><img class="lv__lip lv__lip--current" src="assets/img/516301d148c6603d.svg" alt=""><img class="lv__body lv__body--done" src="assets/img/dd8d3635df63f555.svg" alt=""><img class="lv__body lv__body--locked" src="assets/img/5217ae5d60f9880a.svg" alt=""><img class="lv__body lv__body--current" src="assets/img/d344a9c8d475b6b0.svg" alt=""><i class="lv__shine"></i><span class="lv__num">13</span><img class="lv__lock" src="assets/img/894a94b211a96a8d.svg" alt=""><span class="lv__star lv__star--1"><img class="on" src="assets/img/bfb27249d372033a.png" alt=""><img class="off" src="assets/play/star_empty.png" alt=""></span><span class="lv__star lv__star--2"><img class="on" src="assets/img/bfb27249d372033a.png" alt=""><img class="off" src="assets/play/star_empty.png" alt=""></span><span class="lv__star lv__star--3"><img class="on" src="assets/img/bfb27249d372033a.png" alt=""><img class="off" src="assets/play/star_empty.png" alt=""></span></button>
+      <button class="lv is-locked" data-action="level" data-level="14" data-stars="0" style="left:190px;top:244px"><img class="lv__halo" src="assets/img/56cb476bf5cf6593.svg" alt=""><img class="lv__lip lv__lip--done" src="assets/img/62faeb828840b6b6.svg" alt=""><img class="lv__lip lv__lip--locked" src="assets/img/8f71fb9f84639359.svg" alt=""><img class="lv__lip lv__lip--current" src="assets/img/516301d148c6603d.svg" alt=""><img class="lv__body lv__body--done" src="assets/img/dd8d3635df63f555.svg" alt=""><img class="lv__body lv__body--locked" src="assets/img/5217ae5d60f9880a.svg" alt=""><img class="lv__body lv__body--current" src="assets/img/d344a9c8d475b6b0.svg" alt=""><i class="lv__shine"></i><span class="lv__num">14</span><img class="lv__lock" src="assets/img/894a94b211a96a8d.svg" alt=""><span class="lv__star lv__star--1"><img class="on" src="assets/img/bfb27249d372033a.png" alt=""><img class="off" src="assets/play/star_empty.png" alt=""></span><span class="lv__star lv__star--2"><img class="on" src="assets/img/bfb27249d372033a.png" alt=""><img class="off" src="assets/play/star_empty.png" alt=""></span><span class="lv__star lv__star--3"><img class="on" src="assets/img/bfb27249d372033a.png" alt=""><img class="off" src="assets/play/star_empty.png" alt=""></span></button>
+      <button class="lv is-locked" data-action="level" data-level="15" data-stars="0" style="left:258px;top:164px"><img class="lv__halo" src="assets/img/56cb476bf5cf6593.svg" alt=""><img class="lv__lip lv__lip--done" src="assets/img/62faeb828840b6b6.svg" alt=""><img class="lv__lip lv__lip--locked" src="assets/img/8f71fb9f84639359.svg" alt=""><img class="lv__lip lv__lip--current" src="assets/img/516301d148c6603d.svg" alt=""><img class="lv__body lv__body--done" src="assets/img/dd8d3635df63f555.svg" alt=""><img class="lv__body lv__body--locked" src="assets/img/5217ae5d60f9880a.svg" alt=""><img class="lv__body lv__body--current" src="assets/img/d344a9c8d475b6b0.svg" alt=""><i class="lv__shine"></i><span class="lv__num">15</span><img class="lv__lock" src="assets/img/894a94b211a96a8d.svg" alt=""><span class="lv__star lv__star--1"><img class="on" src="assets/img/bfb27249d372033a.png" alt=""><img class="off" src="assets/play/star_empty.png" alt=""></span><span class="lv__star lv__star--2"><img class="on" src="assets/img/bfb27249d372033a.png" alt=""><img class="off" src="assets/play/star_empty.png" alt=""></span><span class="lv__star lv__star--3"><img class="on" src="assets/img/bfb27249d372033a.png" alt=""><img class="off" src="assets/play/star_empty.png" alt=""></span></button>
+
+      <!-- Núng marker: left = current.left - 84, top = current.top - 34 (Figma 12: -34, 13/14: -32) -->
+      <div class="abs map-nung" id="map-nung" style="left:110px;top:400px">
+        <img class="abs map-nung__shadow" src="assets/img/9877180235eb747b.svg" alt="">
+        <div class="abs map-nung__art breathe"><img src="assets/play/nung_play.png" alt="Núng"></div>
+      </div>
+
+      <button class="abs map-gift" data-action="open:giftjar" aria-label="Hũ quà">
+        <img class="abs map-gift__halo" src="assets/img/3acca4bc49ee101c.svg" alt="">
+        <img class="abs map-gift__jar" src="assets/img/e89382ac6872b254.png" alt="">
+        <img class="abs map-gift__sparkle" src="assets/img/add9b49d41a16af7.svg" alt="">
+      </button>
+    </div>
+  </div>
+
+  <div class="abs map-fade-top"></div>
+  <div class="res res--tim" style="left:10px;top:50px">
+    <i class="res__bg"></i>
+    <img class="res__icon" src="assets/img/c65f9629c88bc825.png" alt="">
+    <span class="res__num" data-bind="hearts">5</span>
+  </div>
+  <button class="res res--xu" style="left:94px;top:50px" data-action="nav:shop" aria-label="Mua xu">
+    <i class="res__bg"></i>
+    <img class="res__icon" src="assets/ui/i_xu.png" alt="">
+    <span class="res__num" data-bind="coins">1250</span>
+    <img class="res__plusbg" src="assets/img/73d19d67b5227555.svg" alt="">
+    <img class="res__plus" src="assets/img/556494c20c397023.svg" alt="">
+  </button>
+  <button class="res res--duong" style="left:204px;top:50px" data-action="nav:shop" aria-label="Mua đường phèn">
+    <i class="res__bg"></i>
+    <img class="res__icon" src="assets/ui/i_duong.png" alt="">
+    <span class="res__num" data-bind="sugar">24</span>
+    <img class="res__plusbg" src="assets/img/73d19d67b5227555.svg" alt="">
+    <img class="res__plus" src="assets/img/556494c20c397023.svg" alt="">
+  </button>
+  <button class="rbtn" style="left:332px;top:48px" data-action="nav:settings" aria-label="Cài đặt"><img src="assets/img/417e3e77782c8f15.svg" alt=""></button>
+  <div class="sign center-x" style="left:195px;top:108px">Hồ Gươm đêm</div>
+
+  <div class="abs map-fade-bottom"></div>
+  <button class="rbtn" style="left:18px;top:760px" data-action="nav:home" aria-label="Về nhà"><img src="assets/img/992c0a709a05b261.svg" alt=""></button>
+  <button class="btn" style="left:86px;top:748px;width:280px" data-action="play">
+    <span class="btn__lip"></span>
+    <span class="btn__body"><img src="assets/ui/icon_play_btn.svg" alt=""><span>Chơi · Màn <span data-bind="next-level">12</span></span></span>
+  </button>
+</section>
+
+<!-- ===================== M04 Chuyển cảnh vào màn (20:7873 / 20:7898) ===================== -->
+<section class="screen" id="scr-transition" hidden>
+  <div class="abs trans-dim"></div>
+  <div class="abs trans-wave">
+    <i class="trans-bubble" style="left:0;top:50px;width:14px;height:14px"></i>
+    <i class="trans-bubble" style="left:93px;top:77px;width:17px;height:17px"></i>
+    <i class="trans-bubble" style="left:95px;top:145px;width:39px;height:39px"></i>
+    <i class="trans-bubble" style="left:97px;top:213px;width:31px;height:31px"></i>
+    <i class="trans-bubble" style="left:289px;top:471px;width:43px;height:43px"></i>
+    <i class="trans-bubble" style="left:291px;top:539px;width:35px;height:35px"></i>
+    <i class="trans-bubble" style="left:385px;top:637px;width:22px;height:22px"></i>
+    <i class="trans-bubble" style="left:387px;top:703px;width:18px;height:18px"></i>
+    <div class="abs trans-nung">
+      <i class="trans-nung__shadow"></i>
+      <div class="trans-nung__art"><img src="assets/img/243581f8941e8aa9.png" alt="Núng"></div>
+    </div>
+    <p class="abs trans-title center-x t-xl c-primary">Màn <span data-bind="transition-level">12</span></p>
+  </div>
+</section>

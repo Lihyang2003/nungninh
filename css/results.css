@@ -1,0 +1,175 @@
+/* results group: #scr-win, #scr-lose, #pop-pause, #pop-rescue, #pop-goal */
+
+/* ================= M06 Qua màn ================= */
+#scr-win .win-bg { left: -42.5px; top: 0; width: 475px; height: 844.44px; object-fit: cover; }
+#scr-win .win-dim { inset: 0; background: linear-gradient(180deg, #150b3659 0%, #150b368c 50%, #150b36d9 100%); }
+#scr-win .win-rays { left: -15px; top: -4px; width: 420px; height: 420px; opacity: .9; }
+#scr-win .win-rays > img { display: block; width: 420px; height: 420px; animation: win-spin 14s linear infinite; }
+#scr-win .win-glow { left: 25px; top: 36px; width: 340px; height: 340px; }
+#scr-win .win-confetti { inset: 0; pointer-events: none; }
+#scr-win .cf { position: absolute; display: block; opacity: .75; transform: translate(-50%, -50%) rotate(var(--r)); }
+#scr-win .cf--dau { background: linear-gradient(180deg, #ffc2da, var(--jelly-dau) 80%); }
+#scr-win .cf--xoai { background: linear-gradient(180deg, #ffefa8, var(--jelly-xoai) 80%); }
+#scr-win .cf--ladua { background: linear-gradient(180deg, #c9f7d6, var(--jelly-ladua) 80%); }
+#scr-win .cf--dauBiec { background: linear-gradient(180deg, #cfe2ff, var(--jelly-dauBiec) 80%); }
+#scr-win .cf--cam { background: linear-gradient(180deg, #ffc08f, var(--jelly-cam) 80%); }
+
+#scr-win .win-nung { left: 71.8px; top: 78.16px; width: 246.4px; height: 239.68px; transform-origin: 50% 70%; }
+#scr-win .win-nung__shadow { left: 40.63px; top: 208.32px; width: 165.17px; height: 35.84px; }
+#scr-win .win-nung__art { left: 31.17px; top: 2.24px; width: 184.06px; height: 224px; animation: win-hop 1.2s ease-in-out infinite; transform-origin: 50% 100%; }
+#scr-win .win-nung__art > img { display: block; width: 100%; height: 100%; }
+
+#scr-win .win-card { left: 27px; top: 410px; width: 336px; height: 266px; }
+#scr-win .win-card .sign { white-space: nowrap; }
+
+#scr-win .win-socket > img, #scr-win .win-star > img { display: block; width: 100%; height: 97.78%; }
+#scr-win .win-socket > img { opacity: .55; }
+#scr-win .win-star > img { filter: drop-shadow(0 4px 6px #150b3673); }
+/* earned stars: root data-stars="0..3" */
+#scr-win .win-star { opacity: 0; }
+#scr-win[data-stars="1"] [data-star="1"],
+#scr-win[data-stars="2"] [data-star="1"], #scr-win[data-stars="2"] [data-star="2"],
+#scr-win[data-stars="3"] .win-star { opacity: 1; }
+
+/* ---- .is-playing: the 5-frame Figma sequence (rays/Núng/card in, stars drop one by one, reward, buttons) ---- */
+#scr-win.is-playing .win-rays { animation: win-grow .5s var(--ease-out) both; }
+#scr-win.is-playing .win-glow { animation: win-grow .5s var(--ease-out) both; }
+#scr-win.is-playing .win-nung { animation: win-nung-in .6s var(--ease-spring) both; }
+#scr-win.is-playing .cf { animation: win-confetti 2.4s var(--ease-out) var(--d) both; }
+#scr-win.is-playing .win-card { animation: win-rise .55s var(--ease-spring) .1s both; }
+#scr-win.is-playing .win-note,
+#scr-win.is-playing .win-reward { animation: win-pop .4s var(--ease-spring) 1.75s both; }
+#scr-win.is-playing .win-reward[data-reward="sugar"] { animation-delay: 1.85s; }
+#scr-win.is-playing .win-star { animation: win-star-drop .4s var(--ease-spring) both; }
+#scr-win.is-playing [data-star="1"] { animation-delay: .55s; }
+#scr-win.is-playing [data-star="2"] { animation-delay: .95s; }
+#scr-win.is-playing [data-star="3"] { animation-delay: 1.35s; }
+#scr-win.is-playing[data-stars="0"] .win-star,
+#scr-win.is-playing[data-stars="1"] [data-star="2"], #scr-win.is-playing[data-stars="1"] [data-star="3"],
+#scr-win.is-playing[data-stars="2"] [data-star="3"] { animation: none; }
+#scr-win.is-playing .win-next, #scr-win.is-playing .win-home { animation: win-btn-in .45s var(--ease-spring) 2s both; }
+
+@keyframes win-spin { to { transform: rotate(360deg); } }
+@keyframes win-hop { 0%, 100% { transform: translateY(0) scale(1, 1); } 40% { transform: translateY(-6px) scale(.98, 1.03); } 70% { transform: translateY(0) scale(1.04, .96); } }
+@keyframes win-grow { from { transform: scale(.5); opacity: 0; } }
+@keyframes win-nung-in { from { transform: translateY(52px) scale(.31); opacity: 0; } }
+@keyframes win-confetti {
+  0% { transform: translate(calc(var(--fx) - 50%), calc(var(--fy) - 50%)) rotate(0deg) scale(.4); opacity: 0; }
+  10% { opacity: .75; }
+  30% { transform: translate(-50%, calc(-50% - 46px)) rotate(var(--r)); }
+  100% { transform: translate(-50%, -50%) rotate(var(--r)); opacity: .75; }
+}
+@keyframes win-rise { from { transform: translateY(150px); opacity: 0; } }
+@keyframes win-pop { from { transform: scale(.25); opacity: 0; } }
+#scr-win .win-note { transform: translateX(-50%); }
+#scr-win.is-playing .win-note { animation-name: win-pop-x; }
+@keyframes win-pop-x { from { transform: translateX(-50%) scale(.25); opacity: 0; } }
+@keyframes win-star-drop { from { transform: scale(2.27); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes win-btn-in { from { transform: translateY(164px); } }
+
+/* ================= M07 Thua màn ================= */
+#scr-lose .lose-bg { left: -42.5px; top: 0; width: 475px; height: 844.44px; object-fit: cover; }
+#scr-lose .lose-dim { inset: 0; background: linear-gradient(180deg, #150b3699 0%, #150b36b3 50%, #150b36eb 100%); }
+#scr-lose .lose-puddle { left: 75px; top: 318px; width: 240px; height: 40px; }
+#scr-lose .lose-drops { inset: 0; pointer-events: none; }
+#scr-lose .lose-nung { left: 75px; top: 98px; width: 240px; height: 234px; }
+#scr-lose .lose-nung__shadow { left: 24px; top: 206px; width: 192px; height: 32px; }
+#scr-lose .lose-nung__art { left: 10px; top: 88.76px; width: 220px; height: 133.24px; transform-origin: 50% 100%; animation: lose-wobble 2.4s ease-in-out infinite; }
+#scr-lose .lose-nung__art > img { display: block; width: 100%; height: 100%; }
+#scr-lose .lose-card { left: 27px; top: 410px; width: 336px; height: 266px; }
+#scr-lose .lose-card .sign { white-space: nowrap; }
+#scr-lose .goal-row { left: 72px; top: 84px; display: flex; }
+#scr-lose .goal-slot { display: flex; align-items: flex-start; width: 124px; flex: none; }
+#scr-lose .goal-slot > img { width: 58px; height: 58px; flex: none; }
+#scr-lose .goal-slot__n { margin: 6px 0 0 8px; font: 800 40px/48px var(--font-display); color: var(--text-primary); white-space: nowrap; }
+/* 1 goal → centred; 3 goals → compact centred row */
+#scr-lose .goal-row:not(:has(> [data-goal="1"]:not([hidden]))),
+#scr-lose .goal-row:has(> [data-goal="2"]:not([hidden])) { left: 0; right: 0; justify-content: center; gap: 12px; }
+#scr-lose .goal-row:not(:has(> [data-goal="1"]:not([hidden]))) .goal-slot,
+#scr-lose .goal-row:has(> [data-goal="2"]:not([hidden])) .goal-slot { width: auto; }
+#scr-lose .goal-row:has(> [data-goal="2"]:not([hidden])) .goal-slot > img { width: 46px; height: 46px; }
+#scr-lose .goal-row:has(> [data-goal="2"]:not([hidden])) .goal-slot__n { margin: 3px 0 0 6px; font-size: 32px; line-height: 40px; }
+#scr-lose .lose-heart { left: 140px; top: 168px; display: flex; gap: 6px; align-items: center; height: 28px; }
+#scr-lose .lose-heart > img { width: 30px; height: 25.65px; }
+#scr-lose .lose-heart > span { color: var(--action-alert-hi); white-space: nowrap; }
+
+#scr-lose.is-playing .lose-nung { animation: lose-melt .7s var(--ease-spring) both; }
+#scr-lose.is-playing .lose-puddle { animation: lose-spread .6s var(--ease-out) .2s both; }
+#scr-lose.is-playing .lose-drops { animation: lose-drops .8s var(--ease-out) .25s both; }
+#scr-lose.is-playing .lose-card { animation: win-rise .55s var(--ease-spring) .15s both; }
+#scr-lose.is-playing .lose-replay, #scr-lose.is-playing .lose-home { animation: win-btn-in .45s var(--ease-spring) .6s both; }
+@keyframes lose-wobble { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.03, .97); } }
+@keyframes lose-melt { 0% { transform: translateY(-60px) scale(.7, 1.2); opacity: 0; } 60% { transform: translateY(0) scale(1.08, .9); opacity: 1; } }
+@keyframes lose-spread { from { transform: scaleX(.3); opacity: 0; } }
+@keyframes lose-drops { from { transform: translateY(30px) scale(.6); opacity: 0; } }
+
+/* ================= medium button (Nút Phụ · Vừa 54 tall, 20px label) ================= */
+#pop-pause .btn--m, #pop-rescue .btn--m { height: 54px; }
+#pop-pause .btn--m .btn__body, #pop-rescue .btn--m .btn__body { font: 800 20px/28px var(--font-display); }
+#pop-pause .btn--m .btn__body img, #pop-rescue .btn--m .btn__body img { width: 22px; height: 22px; }
+
+/* ================= M05 Tạm dừng ================= */
+#pop-pause .pause-nung { left: 135px; top: 128.4px; width: 120px; height: 113.33px; }
+#pop-pause .pause-nung__shadow { left: 12.68px; top: 82.22px; width: 94.63px; height: 35.56px; }
+#pop-pause .pause-nung__art { left: 11.97px; top: 2.22px; width: 96.07px; height: 97.78px; }
+#pop-pause .pause-icon { width: 28px; height: 28px; }
+#pop-pause .sign { white-space: nowrap; }
+
+/* ================= P07 Hết chỗ · cứu ván ================= */
+#pop-rescue .rescue-nung { left: 105px; top: 45.64px; width: 180px; height: 175.5px; }
+#pop-rescue .rescue-nung__shadow { left: 18px; top: 154.5px; width: 144px; height: 24px; }
+#pop-rescue .rescue-nung__art { left: 7.5px; top: 66.57px; width: 165px; height: 99.93px; transform-origin: 50% 100%; animation: lose-wobble 2.4s ease-in-out infinite; }
+#pop-rescue .rescue-demo { left: 55px; top: 340px; width: 280px; height: 150px; }
+#pop-rescue .rescue-demo__well { left: 26px; top: 6px; width: 228px; height: 140px; border-radius: 16px; box-shadow: inset 0 3px 6px #150b3699; }
+#pop-rescue .rescue-demo__grid { position: absolute; left: 32px; top: 12px; display: grid; grid-template-columns: repeat(5, 40px); grid-auto-rows: 40px; gap: 4px; }
+#pop-rescue .rescue-demo__grid > img { width: 40px; height: 40px; display: block; border-radius: 11px; background: var(--surface-cell); }
+#pop-rescue .rescue-demo__tool { left: 225.39px; top: 84.6px; width: 49.22px; height: 70.8px; animation: bob 2.4s ease-in-out infinite; }
+#pop-rescue .sign { white-space: nowrap; }
+
+/* ================= P02 Mục tiêu màn ================= */
+#pop-goal .goal-nung { left: 110px; top: 111.92px; width: 170px; height: 164px; }
+#pop-goal .goal-nung__shadow { left: 22.33px; top: 136px; width: 125.33px; height: 32px; }
+#pop-goal .goal-nung__art { left: 16.67px; top: 2px; width: 136.67px; height: 150px; transform-origin: 50% 100%; animation: breathe 1.5s ease-in-out infinite; }
+#pop-goal .sign { white-space: nowrap; }
+#pop-goal .goal-row { left: 74px; top: 356px; display: flex; }
+#pop-goal .goal-slot { display: flex; align-items: flex-start; width: 130px; flex: none; }
+#pop-goal .goal-slot > img { width: 56px; height: 56px; flex: none; }
+#pop-goal .goal-slot__n { margin: 5px 0 0 8px; font: 800 40px/48px var(--font-display); color: var(--text-primary); white-space: nowrap; }
+/* 1 goal → centred; 3 goals → compact centred row */
+#pop-goal .goal-row:not(:has(> [data-goal="1"]:not([hidden]))),
+#pop-goal .goal-row:has(> [data-goal="2"]:not([hidden])) { left: 27px; width: 336px; justify-content: center; gap: 14px; }
+#pop-goal .goal-row:not(:has(> [data-goal="1"]:not([hidden]))) .goal-slot,
+#pop-goal .goal-row:has(> [data-goal="2"]:not([hidden])) .goal-slot { width: auto; }
+#pop-goal .goal-row:has(> [data-goal="2"]:not([hidden])) .goal-slot > img { width: 46px; height: 46px; }
+#pop-goal .goal-row:has(> [data-goal="2"]:not([hidden])) .goal-slot__n { margin: 3px 0 0 6px; font-size: 32px; line-height: 40px; }
+
+/* Booster mang theo 84×92 — unpicked (15:557 / 15:568) and .is-picked (15:562 / 15:573) */
+#pop-goal .pick { position: absolute; width: 84px; height: 92px; }
+#pop-goal .pick__bg { left: 4px; top: 2px; width: 76px; height: 80px; }
+#pop-goal .pick__tag { left: 54px; top: 56px; width: 30px; height: 32px; }
+#pop-goal .pick__n { left: 54px; top: 60px; width: 30px; text-align: center; color: var(--text-primary); }
+#pop-goal .pick__check { left: 60px; top: 62px; width: 18px; height: 18px; }
+#pop-goal .pick--spoon .pick__art { left: 13px; top: 16.02px; width: 58px; height: 47.97px; }
+#pop-goal .pick--blender .pick__art { left: 21.84px; top: 11px; width: 40.32px; height: 58px; }
+#pop-goal .pick--spoon.is-picked .pick__art { left: 9px; top: 6.71px; width: 66px; height: 54.58px; }
+#pop-goal .pick--blender.is-picked .pick__art { left: 19.06px; top: 1px; width: 45.88px; height: 66px; }
+#pop-goal .pick__art { transition: all .2s var(--ease-spring); }
+#pop-goal .pick:not(.is-picked) .pick__bg--on,
+#pop-goal .pick:not(.is-picked) .pick__tag--on,
+#pop-goal .pick:not(.is-picked) .pick__check,
+#pop-goal .pick.is-picked .pick__bg--off,
+#pop-goal .pick.is-picked .pick__tag--off,
+#pop-goal .pick.is-picked .pick__n { display: none; }
+#pop-goal .pick:active .pick__art { transform: scale(.94); }
+
+/* Ô booster · Đổi khay · Hết (8:110) → buy */
+#pop-goal .swapbuy { position: absolute; width: 76px; height: 80px; }
+#pop-goal .swapbuy__lip { left: -6px; top: 4px; width: 88px; height: 88px; }
+#pop-goal .swapbuy__base { left: 6px; top: 6px; width: 64px; height: 64px; }
+#pop-goal .swapbuy__art { left: 9px; top: 9.24px; width: 58px; height: 53.52px; opacity: .55; filter: drop-shadow(0 4px 5px #150b3673); }
+#pop-goal .swapbuy__badge { left: 46px; top: 48px; width: 30px; height: 30px; }
+#pop-goal .swapbuy__plus { left: 54px; top: 56px; width: 14px; height: 14px; }
+#pop-goal .swapbuy:active .swapbuy__base, #pop-goal .swapbuy:active .swapbuy__art { transform: translateY(3px); }
+#scr-win .win-reward { left: 0; top: 0; width: 336px; height: 266px; pointer-events: none; }
+#scr-win .win-reward[data-reward="coins"] { transform-origin: 118px 160px; }
+#scr-win .win-reward[data-reward="sugar"] { transform-origin: 218px 160px; }

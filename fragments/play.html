@@ -1,0 +1,71 @@
+<section class="screen" id="scr-play" hidden>
+  <img class="abs play-bg" src="assets/play/bg_play.png" alt="">
+
+  <button class="rbtn" style="left:14px;top:50px" data-action="pause" aria-label="Tạm dừng"><img src="assets/play/btn_pause.svg" alt=""></button>
+  <p class="abs t-s c-secondary center-x" style="left:195px;top:44px;width:200px" data-bind="play-level">Màn 12</p>
+  <p class="abs t-num-l c-primary shadow-text center-x play-score" style="left:195px;top:60px;width:200px" data-bind="score">0</p>
+
+  <div class="abs play-starbar">
+    <div class="play-starbar__fill" data-bind="star-fill"><i></i></div>
+  </div>
+  <div class="abs play-star" data-star="1"><img class="play-star__empty" src="assets/play/star_empty.png" alt=""><img class="play-star__full" src="assets/play/star_full.png" alt=""></div>
+  <div class="abs play-star" data-star="2"><img class="play-star__empty" src="assets/play/star_empty.png" alt=""><img class="play-star__full" src="assets/play/star_full.png" alt=""></div>
+  <div class="abs play-star" data-star="3"><img class="play-star__empty" src="assets/play/star_empty.png" alt=""><img class="play-star__full" src="assets/play/star_full.png" alt=""></div>
+
+  <div class="abs play-goals" data-bind="goals">
+    <div class="play-goal" data-goal="0">
+      <img class="play-goal__img" src="assets/play/k_dau.png" alt="">
+      <span class="play-goal__count t-num-m">12</span>
+      <span class="play-goal__done"><img src="assets/play/done_bg.svg" alt=""><img class="play-goal__check" src="assets/play/done_check.svg" alt=""></span>
+    </div>
+    <div class="play-goal" data-goal="1">
+      <img class="play-goal__img" src="assets/play/k_dauBiec.png" alt="">
+      <span class="play-goal__count t-num-m">10</span>
+      <span class="play-goal__done"><img src="assets/play/done_bg.svg" alt=""><img class="play-goal__check" src="assets/play/done_check.svg" alt=""></span>
+    </div>
+  </div>
+
+  <div class="abs play-nung" data-mood="idle">
+    <div class="play-nung__pose play-nung__pose--idle"><img class="play-nung__shadow" src="assets/play/shadow.svg" alt=""><img class="play-nung__art breathe" src="assets/play/nung_play.png" alt=""></div>
+    <div class="play-nung__pose play-nung__pose--happy"><img class="play-nung__shadow" src="assets/play/shadow_happy.svg" alt=""><img class="play-nung__art" src="assets/play/nung_happy.png" alt=""></div>
+    <div class="play-nung__pose play-nung__pose--sad"><img class="play-nung__shadow" src="assets/play/shadow_sad.svg" alt=""><img class="play-nung__art" src="assets/play/nung_sad.png" alt=""></div>
+  </div>
+
+  <div class="abs play-board" id="play-board">
+    <div class="play-board__wood"></div>
+    <div class="play-board__inner"></div>
+    <div class="play-board__cells" id="play-cells"></div>
+  </div>
+  <div class="abs play-layer" id="play-ghost"></div>
+  <div class="abs play-layer" id="play-blocks"></div>
+
+  <div class="abs play-tray"></div>
+  <div class="abs play-layer" id="play-pieces"></div>
+
+  <div class="abs play-layer play-fx" id="play-fx">
+    <p class="abs center-x play-praise" data-bind="praise">Ngon!</p>
+    <p class="abs center-x play-plus" data-bind="plus">+80</p>
+  </div>
+
+  <button class="abs play-booster" data-booster="spoon" data-action="booster:spoon" style="left:67px;top:712px" aria-label="Muỗng">
+    <img class="play-booster__rim" src="assets/play/booster_rim.svg" alt=""><img class="play-booster__base" src="assets/play/booster_base.svg" alt="">
+    <img class="play-booster__art" src="assets/play/b_muong.png" alt="">
+    <span class="play-booster__badge"><img src="assets/play/badge.svg" alt=""><b class="t-num-s" data-bind="boost-spoon">3</b></span>
+    <span class="play-booster__plus"><img src="assets/play/badge_plus_bg.svg" alt=""><img class="play-booster__plusicon" src="assets/play/icon_plus.svg" alt=""></span>
+  </button>
+  <button class="abs play-booster" data-booster="blender" data-action="booster:blender" style="left:157px;top:712px" aria-label="Máy xay">
+    <img class="play-booster__rim" src="assets/play/booster_rim.svg" alt=""><img class="play-booster__base" src="assets/play/booster_base.svg" alt="">
+    <img class="play-booster__art" src="assets/play/b_xay.png" alt="">
+    <span class="play-booster__badge"><img src="assets/play/badge.svg" alt=""><b class="t-num-s" data-bind="boost-blender">1</b></span>
+    <span class="play-booster__plus"><img src="assets/play/badge_plus_bg.svg" alt=""><img class="play-booster__plusicon" src="assets/play/icon_plus.svg" alt=""></span>
+  </button>
+  <button class="abs play-booster" data-booster="swap" data-action="booster:swap" style="left:247px;top:712px" aria-label="Đổi khay">
+    <img class="play-booster__rim" src="assets/play/booster_rim.svg" alt=""><img class="play-booster__base" src="assets/play/booster_base.svg" alt="">
+    <img class="play-booster__art" src="assets/play/b_khay.png" alt="">
+    <span class="play-booster__badge"><img src="assets/play/badge.svg" alt=""><b class="t-num-s" data-bind="boost-swap">0</b></span>
+    <span class="play-booster__plus"><img src="assets/play/badge_plus_bg.svg" alt=""><img class="play-booster__plusicon" src="assets/play/icon_plus.svg" alt=""></span>
+  </button>
+
+  <div class="abs play-hint" id="play-hint" hidden><img src="assets/play/hand.svg" alt=""></div>
+  <div class="abs play-aim" id="play-aim" hidden><p class="t-s c-primary">Chạm vào một ô trên khay</p></div>
+</section>

@@ -1,0 +1,115 @@
+/* Núng Nính — tutorial / mechanic pop-ups: #pop-howto #pop-frozen #pop-spoon #pop-blender #pop-unlock
+   Figma page "05 Màn hình & prototype": P00 Cách chơi 16:5176, P03 Thạch đông đá 16:5036,
+   P03 Muỗng 16:5315, P03 Máy xay 16:5451, P04 Mở khoá thạch mới 17:5924.
+   Every illustration's base styles = its Figma "Bước=1" pose, so reduced-motion shows step 1. */
+
+/* ---------- shared text + medium buttons (Nút Vừa 160×54, label Baloo 800 20/28) ---------- */
+#pop-howto .tut-title, #pop-frozen .tut-title, #pop-spoon .tut-title, #pop-blender .tut-title {
+  position: absolute; left: 195px; top: 472px; width: 300px; }
+#pop-howto .tut-sub, #pop-frozen .tut-sub, #pop-spoon .tut-sub, #pop-blender .tut-sub {
+  position: absolute; left: 195px; top: 498px; width: 300px; }
+#pop-howto .tut-btn .btn__body, #pop-frozen .tut-btn .btn__body, #pop-spoon .tut-btn .btn__body,
+#pop-blender .tut-btn .btn__body, #pop-unlock .tut-btn .btn__body { font: 800 20px/28px var(--font-display); }
+
+/* ---------- illustration box (pop/minh hoạ 280×150 at card +28,+50) ---------- */
+#pop-howto .ill, #pop-frozen .ill, #pop-spoon .ill, #pop-blender .ill {
+  position: absolute; left: 55px; top: 310px; width: 280px; height: 150px; pointer-events: none; }
+#pop-howto .ill__well, #pop-frozen .ill__well, #pop-spoon .ill__well, #pop-blender .ill__well {
+  position: absolute; border-radius: 16px; background: var(--surface-well);
+  border: 1.5px solid var(--border-glass); box-shadow: inset 0 3px 6px #150b3699; }
+#pop-howto .ill__cell, #pop-frozen .ill__cell, #pop-spoon .ill__cell, #pop-blender .ill__cell {
+  position: absolute; width: 40px; height: 40px; border-radius: 11px; background: var(--surface-cell); }
+#pop-howto .ill__b, #pop-frozen .ill__b, #pop-spoon .ill__b, #pop-blender .ill__b {
+  position: absolute; width: 40px; height: 40px; }
+#pop-howto .ill__b > img, #pop-frozen .ill__b > img, #pop-spoon .ill__b > img, #pop-blender .ill__b > img,
+#pop-spoon .ill__tool > img, #pop-blender .ill__tool > img {
+  display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* ---------- row burst (Hướng dẫn / Đầy hàng thì nổ 15:173, Thạch đông đá 15:310) ----------
+   Figma chain, 3.5 s: B1 hold .7 → spring .5 → B2 hold .12 → .15 → B3 hold .12 → .5 → B4 hold .9 → spring .5 → B1
+   keyframe stops: .7s 20% | 1.2s 34.29% | 1.32s 37.71% | 1.47s 42% | 1.59s 45.43% | 2.09s 59.71% | 2.99s 85.43% */
+#pop-howto .ill__piece, #pop-frozen .ill__piece {      /* B1: 44px at (96,12); drops to the empty cell (98,98) */
+  left: 96px; top: 12px; width: 44px; height: 44px; animation: tut-piece 3.5s infinite; }
+#pop-howto .ill__b--burst, #pop-frozen .ill__b--burst { animation: tut-burst 3.5s infinite; }
+#pop-howto .ill__ray, #pop-frozen .ill__ray {           /* "tia" glow over the full row (B3), a 20×3 sliver otherwise */
+  position: absolute; left: 4px; top: 98px; width: 272px; height: 40px; border-radius: 20px;
+  background: linear-gradient(90deg, #ffffff33, var(--fx-glow) 50%, #ffffff33);
+  box-shadow: 0 0 18px #ffefa8e6; opacity: 0; transform: scale(.0735, .075);
+  animation: tut-ray 3.5s infinite; }
+#pop-howto .ill__drop, #pop-frozen .ill__drop {        /* 12 "giọt" sparks: placed at B4, start 3px hidden on the row */
+  position: absolute; width: 8px; height: 8px; opacity: 0;
+  transform: translate(var(--dx), var(--dy)) scale(.375); animation: tut-drop 3.5s infinite; }
+
+@keyframes tut-piece {
+  0%, 20%       { transform: none; opacity: 1; animation-timing-function: var(--ease-spring); }
+  34.29%, 37.71%{ transform: translateY(84px) scale(.909); animation-timing-function: ease-out; }
+  42%, 45.43%   { transform: translateY(84px) scale(1.045); opacity: 1; animation-timing-function: ease-out; }
+  59.71%, 85.43%{ transform: translateY(74px) scale(1.364); opacity: 0; animation-timing-function: var(--ease-spring); }
+  100%          { transform: none; opacity: 1; }
+}
+@keyframes tut-burst {
+  0%, 37.71%    { transform: none; opacity: 1; animation-timing-function: ease-out; }
+  42%, 45.43%   { transform: scale(1.15); opacity: 1; animation-timing-function: ease-out; }
+  59.71%, 85.43%{ transform: translateY(-10px) scale(1.5); opacity: 0; animation-timing-function: var(--ease-spring); }
+  100%          { transform: none; opacity: 1; }
+}
+@keyframes tut-ray {
+  0%, 37.71%    { transform: scale(.0735, .075); opacity: 0; animation-timing-function: ease-out; }
+  42%, 45.43%   { transform: none; opacity: .9; animation-timing-function: ease-out; }
+  59.71%, 85.43%{ transform: scale(1, .075); opacity: 0; }
+  100%          { transform: scale(.0735, .075); opacity: 0; }
+}
+@keyframes tut-drop {
+  0%, 45.43%    { transform: translate(var(--dx), var(--dy)) scale(.375); opacity: 0; animation-timing-function: ease-out; }
+  59.71%, 85.43%{ transform: none; opacity: 1; animation-timing-function: var(--ease-spring); }
+  100%          { transform: translate(var(--dx), var(--dy)) scale(.375); opacity: 0; }
+}
+
+/* ---------- spoon / blender (Hướng dẫn / Muỗng 15:405, Máy xay 15:553) ----------
+   Figma chain, 3.1 s: B1 hold .6 → spring .55 → B2 hold .2 → ease-out .45 → B3 hold .8 → spring .5 → B1
+   keyframe stops: .6s 19.35% | 1.15s 37.1% | 1.35s 43.55% | 1.8s 58.06% | 2.6s 83.87% */
+#pop-spoon .ill__tool, #pop-blender .ill__tool { position: absolute; }
+#pop-spoon .ill__tool--spoon {                          /* B1 55.2×45.65 at (224.4,97.17) */
+  left: 224.4px; top: 97.17px; width: 55.2px; height: 45.65px; animation: tut-spoon 3.1s infinite; }
+#pop-spoon .ill__scooped { animation: tut-scoop 3.1s infinite; }
+#pop-blender .ill__tool--blender {                      /* B1 49.22×70.8 at (225.39,84.6) */
+  left: 225.39px; top: 84.6px; width: 49.22px; height: 70.8px; animation: tut-blender 3.1s infinite; }
+#pop-blender .ill__sucked { animation: tut-suck 3.1s infinite; }
+
+@keyframes tut-spoon {
+  0%, 19.35%    { transform: none; animation-timing-function: var(--ease-spring); }
+  37.1%, 43.55% { transform: translate(-86px, -28px) scale(1.667); animation-timing-function: ease-out; }
+  58.06%, 83.87%{ transform: translate(-50px, -90px) scale(1.8); animation-timing-function: var(--ease-spring); }
+  100%          { transform: none; }
+}
+@keyframes tut-scoop {                                  /* centre block lifts, then rides off in the spoon */
+  0%, 19.35%    { transform: none; opacity: 1; animation-timing-function: var(--ease-spring); }
+  37.1%, 43.55% { transform: scale(1.15); opacity: 1; animation-timing-function: ease-out; }
+  58.06%, 83.87%{ transform: translate(30px, -52px) scale(1.15); opacity: 0; animation-timing-function: var(--ease-spring); }
+  100%          { transform: none; opacity: 1; }
+}
+@keyframes tut-blender {
+  0%, 19.35%    { transform: none; animation-timing-function: var(--ease-spring); }
+  37.1%, 43.55% { transform: translate(-110px, -44px) scale(1.667); animation-timing-function: ease-out; }
+  58.06%, 83.87%{ transform: translate(-110px, -50px) scale(1.8); animation-timing-function: var(--ease-spring); }
+  100%          { transform: none; }
+}
+@keyframes tut-suck {                                   /* 3×3 blocks shrink into the blender centre (140,76) */
+  0%, 43.55%    { transform: none; opacity: 1; animation-timing-function: ease-out; }
+  58.06%, 83.87%{ transform: translate(var(--dx), var(--dy)) scale(.2); opacity: 0; animation-timing-function: var(--ease-spring); }
+  100%          { transform: none; opacity: 1; }
+}
+
+/* ---------- P04 unlock ---------- */
+#pop-unlock .unlock-rays {                              /* 420×420 at (-15,-40); 90° per 9 s linear = 360° per 36 s */
+  position: absolute; left: -15px; top: -40px; width: 420px; height: 420px;
+  animation: tut-rays 36s linear infinite; }
+@keyframes tut-rays { to { transform: rotate(360deg); } }
+#pop-unlock .unlock-art {
+  position: absolute; left: 114.6px; top: 83px; width: 160.805px; height: 178px; object-fit: contain;
+  filter: drop-shadow(0 10px 20px #150b3699); }
+#pop-unlock .unlock-name { position: absolute; left: 195px; top: 350px; width: 300px; }
+#pop-unlock .unlock-note { position: absolute; left: 195px; top: 396px; width: 300px; }
+#pop-unlock .unlock-reward {
+  position: absolute; left: 195px; top: 432px; display: flex; gap: 8px; align-items: center; white-space: nowrap; }
+#pop-unlock .unlock-reward img { width: 34px; height: 32.486px; object-fit: cover; }

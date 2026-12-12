@@ -1,0 +1,121 @@
+/* Núng Nính — group "meta": #scr-shop (M08), #scr-collection (M09), #pop-jelly (P12) */
+
+/* ---------- shared screen chrome (bg, veil, header, scroll) ---------- */
+#scr-shop .shop-bg, #scr-collection .shop-bg { left: -42.5px; top: 0; width: 475px; height: 844.444px; object-fit: cover; }
+#scr-shop .veil, #scr-collection .veil { inset: 0; background: linear-gradient(180deg, #150b368c 0%, #2d1b6973 40%, #150b36bf 100%); }
+#scr-shop .head-bg, #scr-collection .head-bg { left: 0; top: 0; width: 390px; height: 136px; background: var(--bg-page); }
+#scr-shop .scroll, #scr-collection .scroll {
+  position: absolute; left: 0; top: 132px; width: 390px; height: 712px;
+  overflow-x: hidden; overflow-y: auto; touch-action: pan-y; overscroll-behavior: contain; scrollbar-width: none;
+}
+#scr-shop .scroll::-webkit-scrollbar, #scr-collection .scroll::-webkit-scrollbar { display: none; }
+#scr-collection .scroll { overflow-y: hidden; }
+#scr-shop .scroll__content, #scr-collection .scroll__content { position: relative; width: 390px; }
+
+/* ---------- Kệ gỗ (wooden shelf 390×44) ---------- */
+#scr-shop .shelf, #scr-collection .shelf { position: absolute; left: 0; width: 390px; height: 44px; }
+#scr-shop .shelf > i, #scr-collection .shelf > i { position: absolute; display: block; }
+#scr-shop .shelf__leg, #scr-collection .shelf__leg {
+  top: 14px; width: 24px; height: 26px; border-radius: 6px 6px 6px 14px;
+  background: linear-gradient(180deg, var(--deco-wood-lo), var(--deco-wood));
+}
+#scr-shop .shelf__leg--l, #scr-collection .shelf__leg--l { left: 8px; }
+#scr-shop .shelf__leg--r, #scr-collection .shelf__leg--r { left: 358px; }
+#scr-shop .shelf__shade, #scr-collection .shelf__shade { left: 8px; right: 8px; top: 18px; height: 16px; border-radius: 8px; background: linear-gradient(180deg, #150b36bf, #150b3600); }
+#scr-shop .shelf__top, #scr-collection .shelf__top {
+  left: 6px; right: 6px; top: 0; height: 18px; border-radius: 7px;
+  background: linear-gradient(180deg, #ffefa88c 0%, var(--deco-wood) 25%, var(--deco-wood-lo) 100%);
+  box-shadow: 0 3px 0 var(--deco-wood-lo), inset 0 2px 0 #ffffff59;
+}
+
+/* ---------- Tài nguyên (resource pill) ---------- */
+#scr-shop .res, #scr-collection .res { position: absolute; height: 44px; width: 104px; display: block; }
+#scr-shop .res--sugar, #scr-collection .res--sugar { width: 92px; }
+#scr-shop .res > *, #scr-collection .res > * { position: absolute; }
+#scr-shop .res__bg, #scr-collection .res__bg {
+  left: 8px; top: 6px; width: 96px; height: 32px; border-radius: 16px;
+  border: 1.5px solid var(--border-glass); background: linear-gradient(180deg, #150b36d1, #1e1149d1);
+}
+#scr-shop .res--sugar .res__bg, #scr-collection .res--sugar .res__bg { width: 84px; }
+#scr-shop .res__icon, #scr-collection .res__icon { left: -2px; top: 4.8px; width: 36px; height: 34.397px; object-fit: cover; }
+#scr-shop .res--sugar .res__icon, #scr-collection .res--sugar .res__icon { left: -1.74px; top: 4px; width: 35.478px; height: 36px; }
+#scr-shop .res__num, #scr-collection .res__num {
+  left: 56px; top: 12px; width: 44px; font: 700 16px/20px var(--font-display); color: var(--text-primary); white-space: nowrap;
+}
+#scr-shop .res--sugar .res__num, #scr-collection .res--sugar .res__num { left: 50px; width: 32px; }
+#scr-shop .res__plus-bg, #scr-collection .res__plus-bg { left: 78px; top: 11px; }
+#scr-shop .res__plus, #scr-collection .res__plus { left: 83px; top: 16px; }
+#scr-shop .res--sugar .res__plus-bg, #scr-collection .res--sugar .res__plus-bg { left: 66px; }
+#scr-shop .res--sugar .res__plus, #scr-collection .res--sugar .res__plus { left: 71px; }
+
+/* ---------- M08 shop: price buttons are sized inline (100 / 120 px) ---------- */
+#scr-shop .price__body img[src$="i_duong.png"] { width: 23.652px; height: 24px; }
+
+/* ---------- M09 collection: progress bar ---------- */
+#scr-collection .progress {
+  position: absolute; left: 95px; top: 42px; width: 200px; height: 18px; border-radius: 9px;
+  border: 2px solid var(--border-glass); background: var(--surface-well);
+}
+#scr-collection .progress::after { content: ""; position: absolute; inset: -2px; border-radius: 9px; box-shadow: inset 0 2px 4px #150b3680; pointer-events: none; }
+#scr-collection .progress > i { position: absolute; display: block; }
+#scr-collection .progress__fill {
+  left: 1px; top: 1px; height: 12px; width: calc(194px * var(--p, 0)); border-radius: 6px;
+  background: linear-gradient(180deg, var(--action-claim-hi), var(--action-claim) 60%);
+  box-shadow: inset 0 -3px 3px #a35a2a40; transition: width .4s var(--ease-out);
+}
+#scr-collection .progress__shine {
+  left: 5px; top: 3px; height: 3.84px; width: max(0px, calc(194px * var(--p, 0) - 8px)); border-radius: 1.92px;
+  background: linear-gradient(180deg, #ffffffbf, #ffffff26); transition: width .4s var(--ease-out);
+}
+
+/* ---------- M09 collection: jelly cards (120×148, origin = column centre − 60, row top) ---------- */
+#scr-collection .card { position: absolute; width: 120px; height: 148px; display: block; }
+#scr-collection .card > * { position: absolute; }
+#scr-collection .card__shadow { left: 50%; top: 95px; transform: translateX(-50%); }
+#scr-collection .card__art, #scr-collection .card__shade {
+  left: 8px; top: 0; width: 104px; height: 104px; object-fit: contain; object-position: 50% 100%;
+  transition: transform .12s var(--ease-out);
+}
+#scr-collection .card:active .card__art, #scr-collection .card:active .card__shade { transform: scale(.94); }
+#scr-collection .card__lock { left: 46px; top: 38px; width: 28px; height: 28px; }
+#scr-collection .card__name, #scr-collection .card__need { left: 0; top: 124px; width: 120px; text-align: center; white-space: nowrap; }
+#scr-collection .card__name { font: 700 16px/24px var(--font-display); color: var(--text-primary); }
+#scr-collection .card__need { font: 700 14px/20px var(--font-body); color: var(--text-secondary); }
+#scr-collection .card__glow { left: -10px; top: -18px; width: 140px; height: 140px; display: none; }
+#scr-collection .card__new {
+  left: 78px; top: -12px; display: none; padding: 2px 10px; border-radius: 12px;
+  background: var(--action-alert-lip); border: 2px solid var(--text-primary);
+  font: 800 12px/16px var(--font-body); color: var(--text-primary); white-space: nowrap;
+}
+/* owned (default) */
+#scr-collection .card .card__shade,
+#scr-collection .card .card__lock,
+#scr-collection .card .card__need { display: none; }
+/* locked */
+#scr-collection .card.is-locked .card__name { display: none; }
+#scr-collection .card.is-locked .card__lock,
+#scr-collection .card.is-locked .card__need { display: block; }
+#scr-collection .card.is-locked .card__art { opacity: .9; filter: brightness(.12) saturate(0); }
+#scr-collection .card.is-locked.has-shade .card__art { display: none; }
+#scr-collection .card.is-locked.has-shade .card__shade { display: block; opacity: .9; }
+/* cards whose full-colour art is not designed yet (dừa, cà phê, cầu vồng): show the silhouette when owned */
+#scr-collection .card.no-art .card__shade { display: block; }
+/* new (just unlocked, frame 18:6761) */
+#scr-collection .card.is-new .card__glow { display: block; animation: meta-glow 1.6s ease-in-out infinite; }
+#scr-collection .card.is-new .card__new { display: block; animation: meta-badge .5s var(--ease-spring) both; }
+#scr-collection .card.is-new .card__art { animation: meta-unlock .6s var(--ease-spring) both; }
+@keyframes meta-glow { 0%, 100% { opacity: .75; transform: scale(.94); } 50% { opacity: 1; transform: scale(1.04); } }
+@keyframes meta-badge { from { transform: scale(0); } }
+@keyframes meta-unlock { from { transform: scale(.6); opacity: 0; } }
+
+/* ---------- P12 jelly detail pop-up ---------- */
+#pop-jelly .rays { position: absolute; left: -15px; top: 60px; width: 420px; height: 420px; animation: meta-spin 18s linear infinite; }
+#pop-jelly .rays img { position: absolute; left: 0; top: 0; }
+#pop-jelly .jelly-art { position: absolute; left: 95px; top: 158px; width: 200px; height: 200px; }
+#pop-jelly .jelly-art img { width: 200px; height: 200px; object-fit: contain; filter: drop-shadow(0 10px 20px #150b3699); }
+#pop-jelly .btn--medium .btn__body { font: 800 20px/28px var(--font-display); }
+@keyframes meta-spin { to { transform: rotate(360deg); } }
+
+/* Figma's sign stroke is "inside" (box = 6 + 32 + 8 = 46 px); base .sign adds the 4px border outside,
+   which pushes the title 4px down. Pull padding in by the border width so the sign matches Figma. */
+#scr-shop .sign, #scr-collection .sign, #pop-jelly .sign { padding: 2px 22px 4px; }

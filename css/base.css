@@ -1,0 +1,214 @@
+/* Núng Nính — tokens and shared components (from Figma "02 Style guide" + "03 Component") */
+:root {
+  --bg-page: #2d1b69;
+  --bg-deep: #150b36;
+  --surface-panel: #1e1149;
+  --surface-raised: #3f2a8c;
+  --surface-raised-hi: #5439b8;
+  --surface-cell: #150b36;
+  --surface-well: #150b3673;
+  --surface-scrim: #150b36bd;
+  --surface-faint: #ffffff1a;
+  --border-glass: #ffffff2e;
+  --text-primary: #fff8ec;
+  --text-secondary: #bba9ff;
+  --text-warm: #ffe070;
+  --text-on-light: #2a1040;
+  --text-success: #8febac;
+  --action-primary: #ffc93c;
+  --action-primary-hi: #ffefa8;
+  --action-primary-lo: #ffb01f;
+  --action-primary-lip: #b86a00;
+  --action-secondary: #5439b8;
+  --action-secondary-hi: #7554e0;
+  --action-secondary-lip: #150b36;
+  --action-claim: #3fc76f;
+  --action-claim-hi: #8febac;
+  --action-claim-lip: #15713b;
+  --action-alert: #ff5c9a;
+  --action-alert-hi: #ff9cc4;
+  --action-alert-lip: #b81e58;
+  --deco-wood: #a35a2a;
+  --deco-wood-lo: #5c2c14;
+  --deco-awning: #ff5c9a;
+  --deco-awning-lo: #b81e58;
+  --deco-awning-alt: #fff8ec;
+  --deco-awning-alt-lo: #ffe4b8;
+  --fx-glow: #ffffff;
+  --jelly-dau: #ff5c9a;
+  --jelly-xoai: #ffc93c;
+  --jelly-ladua: #3fc76f;
+  --jelly-dauBiec: #4a8dff;
+  --jelly-cam: #ff8a3d;
+  --font-display: "Baloo 2", system-ui, sans-serif;
+  --font-body: "Nunito", system-ui, sans-serif;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  background: var(--bg-deep);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+img { -webkit-user-drag: none; user-select: none; pointer-events: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+[hidden] { display: none !important; }
+
+/* ---------- viewport: 390×844 stage scaled to fit, wide art behind (FR-12: 3:4 and 21:9) ---------- */
+#viewport {
+  position: fixed; inset: 0; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--bg-deep) url("../assets/art/bg_wide.jpg") center / cover no-repeat;
+}
+#viewport::before { content: ""; position: absolute; inset: 0; background: #150b36a6; backdrop-filter: blur(6px); }
+#stage {
+  position: relative; width: 390px; height: 844px; flex: none;
+  overflow: hidden; background: var(--bg-page);
+  transform-origin: center center;
+  box-shadow: 0 0 0 1px #ffffff14, 0 30px 80px #000a;
+}
+
+body.is-frame #viewport { justify-content: flex-start; align-items: flex-start; }
+
+/* every screen / overlay fills the stage; children are positioned in Figma frame coordinates */
+.screen, .overlay { position: absolute; inset: 0; width: 390px; height: 844px; overflow: hidden; }
+.abs { position: absolute; }
+.cover { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.center-x { transform: translateX(-50%); text-align: center; }
+
+/* ---------- typography (Figma text styles) ---------- */
+.t-xl   { font: 800 44px/52px var(--font-display); }
+.t-l    { font: 800 32px/40px var(--font-display); }
+.t-m    { font: 800 24px/32px var(--font-display); }
+.t-s    { font: 700 18px/24px var(--font-display); }
+.t-num-l{ font: 800 40px/48px var(--font-display); }
+.t-num-m{ font: 800 22px/28px var(--font-display); }
+.t-num-s{ font: 700 16px/20px var(--font-display); }
+.t-btn-l{ font: 800 28px/36px var(--font-display); }
+.t-btn-s{ font: 700 16px/24px var(--font-display); }
+.t-body { font: 700 16px/24px var(--font-body); }
+.t-body-s { font: 700 14px/20px var(--font-body); }
+.t-label{ font: 800 12px/16px var(--font-body); }
+.c-primary { color: var(--text-primary); }
+.c-secondary { color: var(--text-secondary); }
+.c-warm { color: var(--text-warm); }
+.c-dark { color: var(--text-on-light); }
+.c-success { color: var(--text-success); }
+.c-alert { color: var(--action-alert); }
+.shadow-text { text-shadow: 0 3px 0 #150b36cc; }
+
+/* ---------- Nút (big text button 260×70: lip + body). Size via inline width/height. ---------- */
+.btn { position: absolute; display: block; width: 260px; height: 70px; }
+.btn__lip { position: absolute; left: 0; right: 0; top: 6px; bottom: 0; border-radius: 999px; background: var(--action-primary-lip); box-shadow: 0 8px 16px #150b3673; }
+.btn__body {
+  position: absolute; left: 0; right: 0; top: 0; bottom: 6px; border-radius: 999px;
+  display: flex; gap: 8px; align-items: center; justify-content: center; padding: 0 20px;
+  background: linear-gradient(180deg, var(--action-primary-hi) 0%, var(--action-primary) 45%, var(--action-primary-lo) 100%);
+  box-shadow: inset 0 2px 0 #ffffffb3, inset 0 -5px 6px #b86a0059;
+  color: var(--text-on-light); font: 800 28px/36px var(--font-display); white-space: nowrap;
+  transition: transform .07s var(--ease-out);
+}
+.btn__body::before { content: ""; position: absolute; left: 14px; right: 14px; top: 5px; height: 36%; border-radius: 999px; background: linear-gradient(180deg, #ffffffbf, #ffffff0d); pointer-events: none; }
+.btn__body > * { position: relative; }
+.btn__body img { width: 28px; height: 28px; flex: none; }
+.btn:active .btn__body, .btn.is-pressed .btn__body { transform: translateY(4px); }
+.btn--small .btn__body { font: 700 16px/24px var(--font-display); }
+.btn--secondary .btn__lip { background: var(--action-secondary-lip); }
+.btn--secondary .btn__body { background: linear-gradient(180deg, var(--action-secondary-hi) 0%, var(--action-secondary) 45%, var(--action-secondary) 100%); color: var(--text-primary); box-shadow: inset 0 2px 0 #ffffffb3, inset 0 -5px 6px #150b3659; }
+.btn--secondary .btn__body::before { background: linear-gradient(180deg, #ffffff59, #ffffff0d); }
+.btn--claim .btn__lip { background: var(--action-claim-lip); }
+.btn--claim .btn__body { background: linear-gradient(180deg, var(--action-claim-hi) 0%, var(--action-claim) 45%, var(--action-claim) 100%); box-shadow: inset 0 2px 0 #ffffffb3, inset 0 -5px 6px #15713b59; }
+.btn--alert .btn__lip { background: var(--action-alert-lip); }
+.btn--alert .btn__body { background: linear-gradient(180deg, var(--action-alert-hi) 0%, var(--action-alert) 45%, var(--action-alert) 100%); color: var(--text-primary); box-shadow: inset 0 2px 0 #ffffffb3, inset 0 -5px 6px #b81e5859; }
+.btn--locked, .btn:disabled { cursor: default; }
+.btn--locked .btn__lip, .btn:disabled .btn__lip { background: var(--bg-deep); box-shadow: none; }
+.btn--locked .btn__body, .btn:disabled .btn__body { background: var(--surface-raised); color: var(--text-secondary); box-shadow: none; transform: none; }
+.btn--locked .btn__body::before, .btn:disabled .btn__body::before { display: none; }
+
+/* ---------- Nút tròn 48×52 (art is a 72×72 svg offset -12,-2) ---------- */
+.rbtn { position: absolute; width: 48px; height: 52px; }
+.rbtn > img { position: absolute; left: -12px; top: -2px; width: 72px; height: 72px; transition: transform .07s var(--ease-out); }
+.rbtn:active > img { transform: translateY(4px); }
+
+/* ---------- Nút giá 96×48 ---------- */
+.price { position: absolute; width: 96px; height: 48px; }
+.price::before { content: ""; position: absolute; left: 0; right: 0; top: 5px; height: 40px; border-radius: 20px; background: var(--action-secondary-lip); box-shadow: 0 4px 6px #150b3680; }
+.price__body { position: absolute; left: 0; right: 0; top: 0; height: 40px; border-radius: 20px; display: flex; gap: 5px; align-items: center; justify-content: center; padding: 0 8px;
+  background: linear-gradient(180deg, var(--action-secondary-hi), var(--action-secondary) 60%); box-shadow: inset 0 2px 0 #ffffff99; font: 700 16px/24px var(--font-display); color: var(--text-primary); transition: transform .07s; }
+.price__body img { width: 24px; height: 24px; object-fit: contain; }
+.price:active .price__body { transform: translateY(4px); }
+
+/* ---------- Công tắc 68×44, Ngôn ngữ 124×44 ---------- */
+.toggle { position: absolute; width: 68px; height: 44px; }
+.toggle img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.toggle .toggle__off { display: none; }
+.toggle.is-off .toggle__on { display: none; }
+.toggle.is-off .toggle__off { display: block; }
+.lang { position: absolute; width: 124px; height: 44px; }
+.lang__track { position: absolute; left: 0; top: 4px; width: 124px; height: 36px; border-radius: 18px; background: var(--surface-well); border: 1.5px solid var(--border-glass); }
+.lang__knob { position: absolute; left: 4px; top: 7px; width: 56px; height: 30px; border-radius: 15px; background: linear-gradient(180deg, var(--action-primary-hi), var(--action-primary)); box-shadow: 0 2px 3px #150b3680; transition: left .2s var(--ease-spring); }
+.lang.is-en .lang__knob { left: 64px; }
+.lang__opt { position: absolute; top: 10px; width: 56px; text-align: center; font: 700 16px/24px var(--font-display); color: var(--text-secondary); }
+.lang__opt--vi { left: 4px; color: var(--text-on-light); }
+.lang__opt--en { left: 64px; }
+.lang.is-en .lang__opt--vi { color: var(--text-secondary); }
+.lang.is-en .lang__opt--en { color: var(--text-on-light); }
+
+/* ---------- Khung pop-up: dark glass panel, radius 32 ---------- */
+.panel { position: absolute; border-radius: 32px; border: 2px solid var(--border-glass);
+  background: linear-gradient(180deg, #3f2a8ceb 0%, #1e1149f2 35%, #150b36f7 100%);
+  box-shadow: 0 16px 32px #150b3699, inset 0 3px 0 #ffffff24; }
+.well { position: absolute; border-radius: 18px; background: var(--surface-well); border: 1.5px solid var(--border-glass); }
+
+/* ---------- Mái hiên (awning): 9 scalloped stripes + top rail. Use class .awning with inline left/top/width ---------- */
+.awning { position: absolute; height: 46px; display: flex; }
+.awning > i { flex: 1; height: 40px; border-radius: 0 0 18px 18px; box-shadow: 0 5px 6px #150b3659;
+  background: linear-gradient(180deg, var(--deco-awning-lo), var(--deco-awning) 45%, var(--action-alert-hi)); }
+.awning > i:nth-child(even) { background: linear-gradient(180deg, var(--deco-awning-alt-lo), var(--deco-awning-alt)); }
+.awning > i:first-child { border-top-left-radius: 14px; }
+.awning > i:last-child { border-top-right-radius: 14px; }
+.awning::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 8px; border-radius: 4px; background: linear-gradient(180deg, var(--deco-awning-alt), var(--deco-awning-alt-lo)); box-shadow: 0 2px 3px #150b3659; }
+
+/* ---------- Biển hiệu (sign): yellow board in wood frame. Center it with .center-x and left = center ---------- */
+.sign { position: absolute; padding: 2px 22px 4px; /* Figma draws the 4px border inside: 6/26/8 minus border */ border: 4px solid var(--deco-wood); border-radius: 18px; white-space: nowrap;
+  background: linear-gradient(180deg, var(--action-primary-hi), var(--action-primary) 50%, var(--action-primary-lo));
+  box-shadow: 0 12px 14px #150b3673, 0 6px 0 var(--deco-wood-lo), inset 0 2px 0 #ffffffb3;
+  font: 800 24px/32px var(--font-display); color: var(--text-on-light); }
+
+/* ---------- Jelly block ---------- */
+.jelly { position: absolute; width: 42px; height: 42px; }
+.jelly > img { width: 100%; height: 100%; display: block; }
+
+/* ---------- overlays ---------- */
+.overlay { z-index: 50; }
+.overlay__scrim { position: absolute; inset: 0; background: var(--surface-scrim); }
+.overlay.is-open .overlay__scrim { animation: fade-in .25s ease-out both; }
+.overlay.is-open .pop-body { animation: pop-in .55s var(--ease-spring) both; }
+.overlay.is-closing .pop-body { animation: pop-out .18s ease-in both; }
+.overlay.is-closing .overlay__scrim { animation: fade-out .18s ease-in both; }
+.pop-body { position: absolute; inset: 0; }
+@keyframes fade-in { from { opacity: 0; } }
+@keyframes fade-out { to { opacity: 0; } }
+@keyframes pop-in { 0% { transform: translateY(80px) scale(.9); opacity: 0; } 60% { opacity: 1; } 100% { transform: none; } }
+@keyframes pop-out { to { transform: translateY(40px) scale(.95); opacity: 0; } }
+
+/* Núng breathing, loops 1.5 s */
+.breathe { animation: breathe 1.5s ease-in-out infinite; transform-origin: 50% 100%; }
+@keyframes breathe { 0%,100% { transform: scale(1, 1); } 50% { transform: scale(1.04, .96); } }
+.bob { animation: bob 2.4s ease-in-out infinite; }
+@keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+
+/* toast */
+.toast-layer { position: absolute; inset: 0; pointer-events: none; z-index: 90; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
